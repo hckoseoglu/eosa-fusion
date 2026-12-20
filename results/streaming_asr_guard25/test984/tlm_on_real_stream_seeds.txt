@@ -1,0 +1,62 @@
+# exp8 seeds: the rows of tlm_on_real_stream_figure.txt over the training seeds 0, 1, 2 of the T-LMs (test984: 984 dialogues, 15166 user turns).
+# A seed sets the initialisation of the new parameters, the order of the training examples and the dropout; the recipe, the training
+# data, the recogniser's streams and the test set are the same.  Seed 0 = the models of every other table; seed s = the replicates of
+# src/train/tlm.py --set SEED=<s>.  Cells: HEA at exactly the ERC target, mean over the seeds (sample sd).  A 'minus' line: the difference
+# of the two means [smallest, largest difference over the 9 pairs of one seed of each row]: the seeds of two models are not paired.
+# No row for d720, dmix: not trained with every seed.
+# src/experiments/exp8_streaming_asr.py --stages seeds   (after --stages tlm with the same SEEDS)
+
+ ERC  word stream                                            |                 240 |                 320 |                 480 |                 640
+  25  d480  dataset words, constant delay (reference)        |          69.4 (0.4) |          67.7 (0.4) |          64.2 (0.4) |          60.4 (0.5)
+  25  d480  dataset words, measured arrival                  |          68.0 (0.3) |          66.3 (0.3) |          62.4 (0.2) |          58.1 (0.4)
+  25  d480  recogniser words, measured arrival               |          67.1 (0.1) |          65.4 (0.2) |          61.4 (0.2) |          57.5 (0.3)
+  25    last line minus first                                |    -2.3 [-2.7,-1.9] |    -2.4 [-2.9,-1.7] |    -2.8 [-3.4,-2.2] |    -2.9 [-3.6,-2.1]
+  25  recogniser words, T-LM asr_guard25 (trained on them)   |          71.7 (0.3) |          69.5 (0.4) |          65.4 (0.3) |          60.7 (0.2)
+  25    that minus d480 on the recogniser words              |    +4.6 [+4.3,+5.0] |    +4.2 [+3.7,+4.7] |    +3.9 [+3.6,+4.5] |    +3.2 [+2.8,+3.7]
+  25    that minus the first line                            |    +2.2 [+1.7,+3.0] |    +1.8 [+1.2,+2.6] |    +1.1 [+0.6,+1.9] |    +0.3 [-0.3,+1.0]
+  25  timing stream, T-LM timing_guard25 (trained on it)     |          71.0 (0.3) |          69.1 (0.3) |          65.0 (0.1) |          60.5 (0.1)
+  25    that minus d480 on the timing stream                 |    +3.0 [+2.4,+3.5] |    +2.8 [+2.4,+3.6] |    +2.6 [+2.3,+2.9] |    +2.4 [+2.0,+3.0]
+  25    that minus the first line                            |    +1.5 [+0.9,+2.2] |    +1.4 [+0.8,+2.2] |    +0.7 [+0.3,+1.3] |    +0.1 [-0.3,+0.7]
+  25    asr_guard25 minus timing_guard25                     |    +0.7 [+0.3,+1.4] |    +0.4 [-0.2,+1.1] |    +0.4 [+0.2,+0.8] |    +0.1 [-0.1,+0.4]
+
+  15  d480  dataset words, constant delay (reference)        |          55.2 (0.4) |          52.7 (0.2) |          48.0 (0.1) |          43.6 (0.4)
+  15  d480  dataset words, measured arrival                  |          53.3 (0.4) |          51.0 (0.4) |          46.5 (0.3) |          42.0 (0.4)
+  15  d480  recogniser words, measured arrival               |          52.6 (0.3) |          50.4 (0.4) |          45.9 (0.5) |          41.4 (0.4)
+  15    last line minus first                                |    -2.6 [-3.3,-1.9] |    -2.4 [-2.8,-1.6] |    -2.1 [-2.8,-1.5] |    -2.2 [-3.0,-1.2]
+  15  recogniser words, T-LM asr_guard25 (trained on them)   |          59.9 (0.4) |          56.4 (0.4) |          50.1 (0.1) |          44.4 (0.4)
+  15    that minus d480 on the recogniser words              |    +7.2 [+6.6,+8.1] |    +6.1 [+5.2,+6.8] |    +4.2 [+3.6,+4.9] |    +3.0 [+2.2,+3.8]
+  15    that minus the first line                            |    +4.7 [+3.9,+5.5] |    +3.7 [+3.2,+4.5] |    +2.1 [+1.9,+2.3] |    +0.8 [+0.1,+1.7]
+  15  timing stream, T-LM timing_guard25 (trained on it)     |          59.4 (0.5) |          56.0 (0.3) |          50.3 (0.3) |          44.5 (0.4)
+  15    that minus d480 on the timing stream                 |    +6.1 [+5.2,+7.0] |    +5.1 [+4.4,+5.8] |    +3.8 [+3.3,+4.5] |    +2.5 [+1.6,+3.2]
+  15    that minus the first line                            |    +4.2 [+3.4,+5.2] |    +3.3 [+2.9,+3.9] |    +2.3 [+2.0,+2.7] |    +0.9 [-0.0,+1.7]
+  15    asr_guard25 minus timing_guard25                     |    +0.5 [-0.5,+1.4] |    +0.4 [-0.3,+1.1] |    -0.2 [-0.6,+0.1] |    -0.0 [-0.7,+0.9]
+
+  10  d480  dataset words, constant delay (reference)        |          43.6 (0.2) |          41.1 (0.3) |          36.1 (0.3) |          32.4 (0.1)
+  10  d480  dataset words, measured arrival                  |          43.0 (0.4) |          40.1 (0.1) |          35.5 (0.1) |          31.5 (0.5)
+  10  d480  recogniser words, measured arrival               |          42.7 (0.4) |          39.9 (0.1) |          35.3 (0.1) |          31.0 (0.4)
+  10    last line minus first                                |    -1.0 [-1.5,-0.3] |    -1.2 [-1.6,-0.7] |    -0.8 [-1.2,-0.3] |    -1.4 [-1.8,-0.7]
+  10  recogniser words, T-LM asr_guard25 (trained on them)   |          49.5 (0.3) |          45.4 (0.2) |          38.6 (0.2) |          33.1 (0.3)
+  10    that minus d480 on the recogniser words              |    +6.8 [+6.0,+7.4] |    +5.5 [+5.2,+5.9] |    +3.2 [+2.9,+3.5] |    +2.1 [+1.4,+2.7]
+  10    that minus the first line                            |    +5.9 [+5.3,+6.3] |    +4.3 [+3.9,+4.9] |    +2.5 [+1.9,+2.9] |    +0.7 [+0.4,+1.2]
+  10  timing stream, T-LM timing_guard25 (trained on it)     |          49.3 (0.2) |          45.3 (0.3) |          39.0 (0.2) |          33.3 (0.2)
+  10    that minus d480 on the timing stream                 |    +6.3 [+5.6,+6.8] |    +5.2 [+5.0,+5.6] |    +3.5 [+3.1,+3.8] |    +1.8 [+1.0,+2.5]
+  10    that minus the first line                            |    +5.7 [+5.2,+6.0] |    +4.2 [+3.8,+4.8] |    +2.9 [+2.3,+3.3] |    +0.9 [+0.5,+1.2]
+  10    asr_guard25 minus timing_guard25                     |    +0.2 [-0.3,+0.7] |    +0.1 [-0.4,+0.6] |    -0.4 [-0.7,+0.0] |    -0.2 [-0.5,+0.5]
+
+# Per seed (0 / 1 / 2):
+ ERC  word stream                                            |                 240 |                 320 |                 480 |                 640
+  25  d480  dataset words, constant delay (reference)        |  69.8 / 69.5 / 69.0 |  68.1 / 67.8 / 67.3 |  64.4 / 64.6 / 63.8 |  60.5 / 60.8 / 59.9
+  25  d480  dataset words, measured arrival                  |  68.3 / 68.0 / 67.7 |  66.5 / 66.5 / 65.9 |  62.5 / 62.5 / 62.1 |  58.2 / 58.5 / 57.6
+  25  d480  recogniser words, measured arrival               |  67.2 / 67.2 / 67.0 |  65.6 / 65.3 / 65.2 |  61.6 / 61.6 / 61.1 |  57.5 / 57.7 / 57.2
+  25  recogniser words, T-LM asr_guard25 (trained on them)   |  72.1 / 71.5 / 71.5 |  69.9 / 69.3 / 69.3 |  65.6 / 65.2 / 65.2 |  60.6 / 60.9 / 60.5
+  25  timing stream, T-LM timing_guard25 (trained on it)     |  71.2 / 70.7 / 71.0 |  69.5 / 68.9 / 69.1 |  65.0 / 64.9 / 65.0 |  60.5 / 60.6 / 60.5
+  15  d480  dataset words, constant delay (reference)        |  55.6 / 55.3 / 54.8 |  52.9 / 52.9 / 52.4 |  48.1 / 48.0 / 47.9 |  43.7 / 44.0 / 43.1
+  15  d480  dataset words, measured arrival                  |  53.7 / 53.3 / 52.9 |  51.4 / 50.9 / 50.6 |  46.8 / 46.7 / 46.2 |  42.0 / 42.4 / 41.6
+  15  d480  recogniser words, measured arrival               |  52.9 / 52.7 / 52.3 |  50.8 / 50.2 / 50.1 |  46.0 / 46.4 / 45.3 |  41.3 / 41.9 / 41.0
+  15  recogniser words, T-LM asr_guard25 (trained on them)   |  60.4 / 59.5 / 59.8 |  56.9 / 56.0 / 56.4 |  50.0 / 50.0 / 50.2 |  44.4 / 44.8 / 44.1
+  15  timing stream, T-LM timing_guard25 (trained on it)     |  60.0 / 59.0 / 59.3 |  56.4 / 55.8 / 55.9 |  50.6 / 50.2 / 50.1 |  44.6 / 44.8 / 44.0
+  10  d480  dataset words, constant delay (reference)        |  43.9 / 43.5 / 43.4 |  41.4 / 40.8 / 41.2 |  35.8 / 36.1 / 36.5 |  32.5 / 32.5 / 32.2
+  10  d480  dataset words, measured arrival                  |  43.4 / 42.9 / 42.6 |  40.2 / 40.0 / 40.0 |  35.6 / 35.5 / 35.3 |  31.5 / 32.0 / 31.0
+  10  d480  recogniser words, measured arrival               |  43.1 / 42.4 / 42.5 |  39.9 / 39.8 / 40.0 |  35.5 / 35.3 / 35.2 |  30.8 / 31.5 / 30.7
+  10  recogniser words, T-LM asr_guard25 (trained on them)   |  49.8 / 49.2 / 49.5 |  45.7 / 45.3 / 45.3 |  38.7 / 38.6 / 38.4 |  33.0 / 33.5 / 32.9
+  10  timing stream, T-LM timing_guard25 (trained on it)     |  49.5 / 49.0 / 49.3 |  45.6 / 45.1 / 45.2 |  39.1 / 39.1 / 38.7 |  33.4 / 33.4 / 33.0

@@ -1,0 +1,33 @@
+# Where the text model's score comes from, by horizon (d = 0, full test set, turns >= 1 s): HEA at the matched-ERC
+# row of each system; '*' = |ERC - target| > 2.  A / B / full are the same recipe minus the ablated input, one model per
+# (ablation, horizon); the timer is exp3's fixed rule.  src/experiments/exp2_tlm.py --stages tables
+
+## HEA, ERC ~ 25: rows = system, columns = horizon (ms)
+system                               |    240 |    480 |    960 |   1600 |   2560
+timer (fixed rule)                   |  58.5  |  53.0  |  50.0  |  41.6  |  31.9 
+A: ticks only                        |  55.0* |  50.4* |  37.9  |  33.9  |  28.8 
+B: ticks + dialogue context          |  58.6  |  57.3  |  48.6  |  38.4  |  31.4 
+full T-LM: + current-turn words      |  73.3  |  68.4  |  55.3  |  39.2  |  30.4 
+audio EPA (h = 960 checkpoint)       |    n/a |    n/a |  47.3  |    n/a |    n/a
+
+## HEA, ERC ~ 20: rows = system, columns = horizon (ms)
+system                               |    240 |    480 |    960 |   1600 |   2560
+timer (fixed rule)                   |  48.5  |  47.0  |  42.9  |  34.7  |  27.6 
+A: ticks only                        |  30.9* |  38.4* |  31.6* |  26.6  |  21.1 
+B: ticks + dialogue context          |  47.6  |  46.4  |  38.7  |  32.2  |  25.1 
+full T-LM: + current-turn words      |  68.4  |  61.3  |  46.7  |  32.9  |  25.2 
+audio EPA (h = 960 checkpoint)       |    n/a |    n/a |  38.3  |    n/a |    n/a
+
+## HEA, ERC ~ 10: rows = system, columns = horizon (ms)
+system                               |    240 |    480 |    960 |   1600 |   2560
+timer (fixed rule)                   |  30.1  |  27.6  |  24.6  |  22.0  |  18.7 
+A: ticks only                        |  30.9* |  23.7* |  10.8  |  13.2* |   9.7*
+B: ticks + dialogue context          |  25.5  |  23.5  |  20.9  |  17.3  |  13.4 
+full T-LM: + current-turn words      |  49.8  |  41.6  |  27.4  |  17.8  |  13.5 
+audio EPA (h = 960 checkpoint)       |    n/a |    n/a |  18.6  |    n/a |    n/a
+
+## dev frame AUC of each model
+system                               |    240 |    480 |    960 |   1600 |   2560
+A: ticks only                        |  0.726 |  0.720 |  0.703 |  0.673 |  0.612
+B: ticks + dialogue context          |  0.776 |  0.776 |  0.770 |  0.749 |  0.716
+full T-LM: + current-turn words      |  0.889 |  0.882 |  0.867 |  0.842 |  0.803

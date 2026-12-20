@@ -1,0 +1,17 @@
+# Where the text model's score comes from: elapsed time (ticks) -> + dialogue context -> + current-turn words. h = 1600 ms, d = 0.
+# Same recipe/data as the T-LM; 'timer' is the fixed rule of exp3 (score = elapsed / 8 s).
+# Per ERC target: thr MRA PAR HEA (ERC reached).  src/experiments/exp2_tlm.py --stages tables
+
+## FULL TEST SET (eval set test1000)
+system                                          | ERC~30: thr  MRA   PAR   HEA (ERC) | ERC~25: thr  MRA   PAR   HEA (ERC) | ERC~20: thr  MRA   PAR   HEA (ERC) | ERC~15: thr  MRA   PAR   HEA (ERC) | ERC~10: thr  MRA   PAR   HEA (ERC) | ERC~ 5: thr  MRA   PAR   HEA (ERC)
+timer: on tau s after turn start, stay on       |        0.200 1280  42.9  45.6 (28.3) |        0.220 1040  39.2  41.6 (24.6) |        0.280  560  32.9  34.7 (19.4) |        0.340   80  27.6  29.2 (15.0) |        0.440    0  20.8  22.0 ( 9.9) |        0.640    0  12.2  12.8 ( 4.9)
+A: ticks only (learned prior, val AUC 0.673)    |        0.350 1040  44.2  41.9 (29.3) |        0.383  720  41.6  33.9 (23.7) |        0.417  400  40.4  26.6 (20.2) |        0.450    0  36.8  13.2 (12.6) |        0.450    0  36.8  13.2 (12.6) |        0.467    0   0.0   0.0 ( 0.0)
+B: ticks + dialogue context (val AUC 0.749)     |        0.300 1360  43.2  46.5 (30.8) |        0.367 1040  36.2  38.4 (24.4) |        0.417  720  30.5  32.2 (19.9) |        0.467  400  25.2  25.5 (15.6) |        0.533    0  18.1  17.3 (10.4) |        0.617    0   9.4   9.1 ( 5.2)
+full T-LM d=0: + current-turn words (0.842)     |        0.283 1360  44.7  44.6 (29.6) |        0.350 1200  40.0  39.2 (25.0) |        0.433 1040  33.9  32.9 (20.0) |        0.533  800  26.8  25.7 (14.8) |        0.650  480  19.0  17.8 ( 9.7) |        0.750   80  12.3  11.2 ( 5.9)
+
+## PINNED 50 (eval set test50)
+system                                          | ERC~30: thr  MRA   PAR   HEA (ERC) | ERC~25: thr  MRA   PAR   HEA (ERC) | ERC~20: thr  MRA   PAR   HEA (ERC) | ERC~15: thr  MRA   PAR   HEA (ERC) | ERC~10: thr  MRA   PAR   HEA (ERC) | ERC~ 5: thr  MRA   PAR   HEA (ERC)
+timer: on tau s after turn start, stay on       |        0.260 1440  48.1  49.9 (30.2) |        0.320  960  41.5  43.9 (24.3) |        0.380  480  37.4  38.8 (20.2) |        0.460    0  31.3  33.4 (15.7) |        0.600    0  23.1  24.7 ( 9.9) |        0.820    0  14.1  14.8 ( 5.0)
+A: ticks only (learned prior, val AUC 0.673)    |        0.400  640  53.8  34.0 (30.4) |        0.433   80  52.2  22.9 (25.1) |        0.450    0  49.9  13.4 (15.7) |        0.450    0  49.9  13.4 (15.7) |        0.450    0  49.9  13.4 (15.7) |        0.467    0   0.0   0.0 ( 0.0)
+B: ticks + dialogue context (val AUC 0.749)     |        0.350 1280  44.5  46.4 (30.2) |        0.383 1040  39.2  41.7 (25.9) |        0.433  560  31.8  33.0 (19.9) |        0.483   80  26.2  25.7 (15.5) |        0.550    0  17.1  15.6 (10.1) |        0.633    0   9.4   7.7 ( 5.1)
+full T-LM d=0: + current-turn words (0.842)     |        0.317 1360  50.1  45.9 (30.0) |        0.383 1200  43.2  38.7 (24.5) |        0.450 1040  36.2  33.4 (19.9) |        0.533  880  29.3  25.9 (15.2) |        0.633  480  21.9  17.6 (10.1) |        0.750    0  13.4  10.3 ( 5.7)

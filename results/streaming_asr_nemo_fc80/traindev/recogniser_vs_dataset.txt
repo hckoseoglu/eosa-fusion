@@ -1,0 +1,24 @@
+# exp8 align: sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms against the dataset transcript, user channel, set traindev (4700 dialogues).
+# The dataset transcript is itself an OFFLINE recogniser's output, so this is a disagreement rate, not a word error rate.
+# Words: lower case, punctuation removed, hyphenated tokens split, number words as digits; digit strings compared digit by digit (True);
+# pairs further apart than 3.0 s never matched.
+# src/experiments/exp8_streaming_asr.py --stages align   (recogniser run: cpu, sherpa-onnx 2.0.4)
+
+dataset units (words, digits one by one)   719765
+  matched                                  590539  (82.0 %)
+  substituted                              90380  (12.6 %)
+  missing in the recogniser (deletions)    38846  (5.4 %)
+extra recogniser units (insertions)        42430  (5.9 % of the dataset units)
+disagreement = (sub + del + ins) / dataset 23.8 %   per dialogue: min 0.0, median 19.3, max 166.7
+  of which hesitation sounds (ah, eh, er, hm, hmm, ...): 3160 missing + 8379 extra; without them 22.8 %
+dataset words: 713620 (del 38330, match 585019, sub 90271); recognised words: 718611
+
+recogniser loops (one token of more than 50 frames = 4 s without a word boundary: a spelled name or a dictated number
+repeated one piece per frame; or a restart by the loop guard.  The list is in the json; alignment.json flags every dataset word)
+  dialogues with a loop                    0 of 4700  (0.0 %); the loop is the recogniser's last token of the recording in 0
+  dataset words inside a loop              0 of 713620  (0.0 %): spoken while one lasts, or paired with its token
+  disagreement in the 4700 dialogues without a loop   23.8 %
+
+most frequent substitutions (dataset -> recogniser):  id -> d (824), pm -> m (823), am -> i'm (798), yeah -> ya (560), ah -> uh (502), a -> uh (456), center -> centre (455), ok -> okay (446), a -> the (395), um -> mm (384), traveling -> travelling (383), the -> a (357), right -> alright (356), i -> uh (342), i'm -> um (303)
+most frequent deletions (dataset words the recogniser lacks):  i (2182), a (1533), um (1410), okay (1304), the (1201), uh (1115), and (1024), you (839), to (741), yes (697), it (661), for (570), is (533), all (509), in (507)
+most frequent insertions (recogniser words the dataset lacks):  uh (5134), um (2504), i (2011), a (1602), the (1204), p (1011), forty (669), e (600), to (573), you (570), and (540), r (537), for (524), all (511), mm (472)

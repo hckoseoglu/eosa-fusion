@@ -1,0 +1,45 @@
+# SpokenWOZ statistics (src/experiments/exp0_dataset_stats.py). Turn durations are from the ASR word timestamps
+# (first BeginTime to last EndTime), not the VAD-refined bounds used as labels.
+
+== train (train_dev minus valListFile): 4200 dialogues
+  turns total 149048 {'user': 74524, 'system': 74524}, turns without words 0
+  turns/dialogue mean 35.5 median 34 min 6 max 100
+  user: words/turn mean 8.5 median 7 | duration s (ASR word times) mean 3.83 median 2.88 p90 7.34 | total words 636646
+  system: words/turn mean 8.9 median 7 | duration s (ASR word times) mean 4.11 median 3.02 p90 8.20 | total words 662518
+  user turns < 1 s: 1654 (2.2%), < 2 s: 20785
+  dialogue duration (last word end) mean 156.3 s median 151.2 min 33.0 max 488.7, total 182.3 h
+  user -> system gap: n 74524 median 0.390 s mean 0.451 s, overlap (< 0) 12876 (17.3%)
+  domains [('profile', 4200), ('train', 1901), ('restaurant', 1721), ('hotel', 1709), ('attraction', 1491), ('taxi', 855), ('hospital', 46), ('police', 41)]; domains/dialogue mean 2.85; single-domain 0
+  id prefixes {'MUL': 2924, 'SNG': 1276}
+== dev (valListFile): 500 dialogues
+  turns total 18338 {'user': 9169, 'system': 9169}, turns without words 0
+  turns/dialogue mean 36.7 median 36 min 8 max 98
+  user: words/turn mean 8.4 median 7 | duration s (ASR word times) mean 3.77 median 2.88 p90 7.25 | total words 76987
+  system: words/turn mean 9.0 median 8 | duration s (ASR word times) mean 4.13 median 3.04 p90 8.18 | total words 82499
+  user turns < 1 s: 234 (2.6%), < 2 s: 2621
+  dialogue duration (last word end) mean 161.7 s median 158.7 min 40.8 max 452.0, total 22.5 h
+  user -> system gap: n 9169 median 0.400 s mean 0.473 s, overlap (< 0) 1534 (16.7%)
+  domains [('profile', 500), ('train', 247), ('restaurant', 209), ('hotel', 198), ('attraction', 170), ('taxi', 94), ('police', 10), ('hospital', 7)]; domains/dialogue mean 2.87; single-domain 0
+  id prefixes {'MUL': 361, 'SNG': 139}
+== test (full): 1000 dialogues
+  turns total 35564 {'user': 17782, 'system': 17782}, turns without words 0
+  turns/dialogue mean 35.6 median 34 min 6 max 92
+  user: words/turn mean 8.5 median 7 | duration s (ASR word times) mean 3.86 median 2.93 p90 7.47 | total words 151976
+  system: words/turn mean 8.8 median 7 | duration s (ASR word times) mean 4.12 median 3.04 p90 8.19 | total words 156688
+  user turns < 1 s: 404 (2.3%), < 2 s: 4847
+  dialogue duration (last word end) mean 157.9 s median 152.4 min 29.7 max 446.6, total 43.9 h
+  user -> system gap: n 17782 median 0.390 s mean 0.450 s, overlap (< 0) 2952 (16.6%)
+  domains [('profile', 1000), ('train', 470), ('restaurant', 417), ('hotel', 413), ('attraction', 336), ('taxi', 196), ('police', 7), ('hospital', 6)]; domains/dialogue mean 2.85; single-domain 0
+  id prefixes {'MUL': 705, 'SNG': 295}
+== test, pinned 50: 50 dialogues
+  turns total 2162 {'user': 1081, 'system': 1081}, turns without words 0
+  turns/dialogue mean 43.2 median 40 min 16 max 80
+  user: words/turn mean 9.9 median 8 | duration s (ASR word times) mean 4.76 median 3.66 p90 9.23 | total words 10726
+  system: words/turn mean 9.5 median 8 | duration s (ASR word times) mean 4.77 median 3.52 p90 9.64 | total words 10245
+  user turns < 1 s: 44 (4.1%), < 2 s: 226
+  dialogue duration (last word end) mean 230.6 s median 222.8 min 95.0 max 446.6, total 3.2 h
+  user -> system gap: n 1081 median 0.424 s mean 0.622 s, overlap (< 0) 154 (14.2%)
+  domains [('profile', 50), ('restaurant', 33), ('hotel', 28), ('train', 24), ('taxi', 16), ('attraction', 15)]; domains/dialogue mean 3.32; single-domain 0
+  id prefixes {'MUL': 50}
+
+== test audio: 1000 wavs, (channels, rate, sample format): {(2, 8000, 'PCM_16'): 990, (2, 8000, 'FLOAT'): 1, (2, 8000, 'MPEG_LAYER_III'): 9}, total 44.21 h, mean 159.2 s median 153.8 min 24.8 max 448.2, size 5.09 GB

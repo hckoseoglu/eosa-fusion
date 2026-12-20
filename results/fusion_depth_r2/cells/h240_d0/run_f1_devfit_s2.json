@@ -1,0 +1,147 @@
+{
+  "rung": "F1",
+  "seed": 2,
+  "params": 462851,
+  "select": "hea",
+  "best_epoch": 2,
+  "best_dev": 74.0,
+  "alt_select": "auc",
+  "alt_epoch": 2,
+  "alt_dev": 0.9656,
+  "best_dev_auc": 0.9656,
+  "epochs_run": 4,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.0917,
+      "dev_auc": 0.9639,
+      "dev_hea": 73.3,
+      "dev_hea_at": {
+        "25": 80.4,
+        "15": 71.3,
+        "10": 68.2
+      },
+      "minutes": 0.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.085,
+      "dev_auc": 0.9656,
+      "dev_hea": 74.0,
+      "dev_hea_at": {
+        "25": 79.7,
+        "15": 72.8,
+        "10": 69.5
+      },
+      "minutes": 0.4
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0824,
+      "dev_auc": 0.9639,
+      "dev_hea": 71.1,
+      "dev_hea_at": {
+        "25": 75.3,
+        "15": 70.7,
+        "10": 67.3
+      },
+      "minutes": 0.7
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.079,
+      "dev_auc": 0.9652,
+      "dev_hea": 73.07,
+      "dev_hea_at": {
+        "25": 77.7,
+        "15": 72.6,
+        "10": 68.9
+      },
+      "minutes": 0.9
+    }
+  ],
+  "config": {
+    "h_frames": 3,
+    "min_turn_frames": 25,
+    "epochs": 10,
+    "patience": 2,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_frames": 1024,
+    "dialogues_per_step": 8,
+    "K": 25,
+    "width": 256,
+    "layers": 2,
+    "dropout": 0.1,
+    "targets": [
+      25,
+      15,
+      10
+    ],
+    "init_from_f0": null
+  },
+  "scored": "F1_devfit",
+  "epoch": 2,
+  "test": {
+    "dialogues": 984,
+    "turns": 15166,
+    "25": {
+      "thr": 0.002,
+      "MRA_ms": 240.0,
+      "PAR": 73.5,
+      "ERC": 24.2,
+      "HEA": 82.4
+    },
+    "20": {
+      "thr": 0.005,
+      "MRA_ms": 240.0,
+      "PAR": 70.7,
+      "ERC": 19.5,
+      "HEA": 79.8
+    },
+    "15": {
+      "thr": 0.01,
+      "MRA_ms": 240.0,
+      "PAR": 68.0,
+      "ERC": 15.9,
+      "HEA": 77.9
+    },
+    "10": {
+      "thr": 0.04,
+      "MRA_ms": 240.0,
+      "PAR": 60.1,
+      "ERC": 9.5,
+      "HEA": 73.6
+    },
+    "ci": {
+      "25": {
+        "hea": 82.4,
+        "erc": 24.2,
+        "lo": 81.5,
+        "hi": 83.3,
+        "sd": 0.45
+      },
+      "20": {
+        "hea": 79.8,
+        "erc": 19.5,
+        "lo": 79.2,
+        "hi": 80.8,
+        "sd": 0.4
+      },
+      "15": {
+        "hea": 77.9,
+        "erc": 15.9,
+        "lo": 76.9,
+        "hi": 78.9,
+        "sd": 0.5
+      },
+      "10": {
+        "hea": 73.6,
+        "erc": 9.5,
+        "lo": 72.7,
+        "hi": 74.7,
+        "sd": 0.49
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# F3s state-source ablation (state_source stage): where the audio states come from decides what the fine-tune learns to trust.
+# F3s with the audio injected at GPT-2 block 6 from audio block 3, long recipe ({'epochs': 15, 'eval_every': 500, 'patience': 4, 'lr_schedule': 'constant'}), test = the 984 test dialogues.
+# HEA at the matched ERC target: mean over seeds (sd) [95 % bootstrap CI over dialogues, seed 0].  Read: n1600b_folda vs n1600b_mix = the
+# cost of the train / test state mismatch at equal data; insample vs reference = the cost / benefit of in-sample training states.
+
+## h = 480 ms, ASR delay = 0 ms
+F3s_L6_A3_e15                 3,200 dialogues | ERC~25:  74.9 (0.9) [74.3,75.9] n=3 | ERC~15:  62.9 (0.9) [62.6,64.8] n=3 | ERC~10:  51.8 (0.2) [50.8,53.1] n=3
+                               reference: fold-model states in training (3,200 dialogues), bb3200 at dev + test
+F3s_L6_A3_insample_e15        3,200 dialogues | ERC~25:  75.5 (1.0) [73.6,75.5] n=3 | ERC~15:  63.2 (0.1) [62.1,64.2] n=3 | ERC~10:  53.1 (0.3) [51.5,53.8] n=3
+                               trained on bb3200 states of its own 3,200 training dialogues (in-sample input), dev + test on bb3200
+F3s_L6_A3_n1600b_mix_e15      1,600 dialogues | ERC~25:  72.4 (0.9) [70.9,73.9] n=3 | ERC~15:  58.5 (0.7) [57.2,60.3] n=3 | ERC~10:  47.9 (0.5) [46.3,48.4] n=3
+                               the regular setup restricted to the 1,600 fold-b dialogues (+ dev): fold-a model states in training, bb3200 at dev + test
+F3s_L6_A3_n1600b_folda_e15    1,600 dialogues | ERC~25:  73.3 (0.6) [72.0,73.5] n=3 | ERC~15:  60.5 (0.2) [59.4,61.6] n=3 | ERC~10:  49.8 (0.4) [48.8,50.7] n=3
+                               the same 1,600 fold-b dialogues (+ dev) with the fold-a model everywhere: training, dev AND test states from fold a
+

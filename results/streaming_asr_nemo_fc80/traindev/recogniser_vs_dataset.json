@@ -1,0 +1,56 @@
+{
+  "set": "traindev",
+  "dialogues": 4700,
+  "recogniser": {
+    "engine": "sherpa_transducer",
+    "rows": "times",
+    "model": "sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms",
+    "sherpa_onnx": "2.0.4",
+    "frame_ms": 80,
+    "chunk_frames": 2,
+    "tail_frames": 25,
+    "channel": 0,
+    "threads": 1,
+    "dialogues": 4700,
+    "words": 718611,
+    "pieces": 1037804,
+    "pieces_off_chunk": 0,
+    "note": "a streaming transducer that writes its text in chunks of 160 ms; run on cpu, sherpa-onnx 2.0.4"
+  },
+  "gate_s": 3.0,
+  "split_digits": true,
+  "units": {
+    "reference": 719765,
+    "match": 590539,
+    "substitution": 90380,
+    "deletion": 38846,
+    "insertion": 42430
+  },
+  "disagreement_pct": 23.85,
+  "disagreement_without_hesitations_pct": 22.82,
+  "hesitations": {
+    "in_dataset": 18189,
+    "missing": 3160,
+    "extra": 8379
+  },
+  "per_dialogue_pct": {
+    "min": 0.0,
+    "median": 19.3,
+    "max": 166.7
+  },
+  "dataset_words": {
+    "match": 585019,
+    "sub": 90271,
+    "del": 38330
+  },
+  "recognised_words": 718611,
+  "loops": {
+    "loop_frames": 50,
+    "dialogues": 0,
+    "to_the_end": 0,
+    "dataset_words_inside": 0,
+    "dataset_words": 713620,
+    "disagreement_without_loop_dialogues_pct": 23.85,
+    "list": []
+  }
+}

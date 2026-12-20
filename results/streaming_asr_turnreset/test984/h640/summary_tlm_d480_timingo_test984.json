@@ -1,0 +1,13 @@
+{
+  "ckpt": "output/tlm/h640/d480/best",
+  "delay_ms": 480,
+  "dialogues": 984,
+  "turns_scored": 15166,
+  "decisions": 733565,
+  "pos_frac": 0.18973642587661743,
+  "frame_auc": 0.651706686708845,
+  "skipped": [],
+  "words_delivered_frac": 0.628031229904406,
+  "stream": "output/asr/kyutai_stt1b_turnreset/test984/stream_timing.json",
+  "stream_clock": "own"
+}

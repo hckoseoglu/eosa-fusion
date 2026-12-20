@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anticipating Turn Ends</title>
+<meta name="description" content="Four test turns from SpokenWOZ: when an audio model, a text model and early fusion predict that the user is about to stop talking.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="kicker"></span>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark mode">Dark mode</button>
+    </div>
+    <h1>Anticipating the end of a turn from audio and text</h1>
+    <p class="lead">A voice assistant answers faster if it starts preparing its reply before the user has finished speaking.
+      To do that, it has to predict the end of the turn in advance: at every moment, will the user stop talking within the next
+      480&nbsp;ms? We compare three models that make this prediction on real phone calls.</p>
+    <p class="links"><a href="#" aria-disabled="true" class="soon">Paper (coming soon)</a><span aria-hidden="true">·</span><a href="https://github.com/hckoseoglu/eosa-fusion">Code on GitHub</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="models" aria-labelledby="models-h">
+    <h2 id="models-h">Three models</h2>
+    <div class="cards">
+      <figure class="card">
+        <svg viewBox="0 0 280 210" role="img" aria-labelledby="d1t">
+          <title id="d1t">Audio model: the user and system channels each go through a codec and a causal transformer; the two are joined into one probability per 80 ms frame.</title>
+          <text class="d-io" x="70" y="200" text-anchor="middle">user audio</text>
+          <text class="d-io" x="210" y="200" text-anchor="middle">system audio</text>
+          <rect class="d-audio" x="25" y="148" width="90" height="28" rx="4"/><text class="d-lab" x="70" y="166" text-anchor="middle">codec</text>
+          <rect class="d-audio" x="165" y="148" width="90" height="28" rx="4"/><text class="d-lab" x="210" y="166" text-anchor="middle">codec</text>
+          <rect class="d-audio" x="25" y="88" width="90" height="40" rx="4"/><text class="d-lab" x="70" y="112" text-anchor="middle">transformer</text>
+          <rect class="d-audio" x="165" y="88" width="90" height="40" rx="4"/><text class="d-lab" x="210" y="112" text-anchor="middle">transformer</text>
+          <rect class="d-node" x="105" y="40" width="70" height="26" rx="4"/><text class="d-lab" x="140" y="57" text-anchor="middle">join</text>
+          <text class="d-out" x="140" y="20" text-anchor="middle">turn ends soon?</text>
+          <path class="d-arrow" d="M70 188V178M210 188V178M70 148V130M210 148V130M70 88V76Q70 68 105 58M210 88V76Q210 68 175 58M140 40V27"/>
+        </svg>
+        <figcaption><span class="key key-audio"></span><b>Audio model</b> listens to the call.</figcaption>
+      </figure>
+      <figure class="card">
+        <svg viewBox="0 0 280 210" role="img" aria-labelledby="d2t">
+          <title id="d2t">Text model: GPT-2 reads the earlier turns, then the user's words in the frame they arrive and a clock token in every other frame.</title>
+          <text class="d-io" x="140" y="202" text-anchor="middle">words as they arrive</text>
+          <rect class="d-text" x="80" y="50" width="120" height="100" rx="4"/>
+          <g class="d-layers"><path d="M80 58.3h120M80 66.7h120M80 75.0h120M80 83.3h120M80 91.7h120M80 100.0h120M80 108.3h120M80 116.7h120M80 125.0h120M80 133.3h120M80 141.7h120"/></g>
+          <rect class="d-pill" x="112" y="91" width="56" height="18" rx="9"/><text class="d-lab" x="140" y="104" text-anchor="middle">GPT-2</text>
+          <text class="d-out" x="140" y="20" text-anchor="middle">turn ends soon?</text>
+          <path class="d-arrow" d="M140 190V179M140 162V152M140 50V27"/>
+          <g transform="translate(70 164)">
+            <rect class="d-tw" x="0" y="0" width="22" height="12" rx="2"/><rect class="d-tc" x="26" y="0" width="12" height="12" rx="2"/><rect class="d-tc" x="42" y="0" width="12" height="12" rx="2"/>
+            <rect class="d-tw" x="58" y="0" width="22" height="12" rx="2"/><rect class="d-tc" x="84" y="0" width="12" height="12" rx="2"/><rect class="d-tw" x="100" y="0" width="22" height="12" rx="2"/><rect class="d-tc" x="126" y="0" width="12" height="12" rx="2"/>
+          </g>
+        </svg>
+        <figcaption><span class="key key-text"></span><b>Text model</b> reads the words as they arrive.</figcaption>
+      </figure>
+      <figure class="card">
+        <svg viewBox="0 0 280 210" role="img" aria-labelledby="d3t">
+          <title id="d3t">Early fusion: the codec frames of both channels are projected and added to every token of their frame after the sixth of GPT-2's twelve layers; the whole model is trained together.</title>
+          <text class="d-io" x="62" y="202" text-anchor="middle">audio</text>
+          <text class="d-io" x="186" y="202" text-anchor="middle">words</text>
+          <rect class="d-audio" x="22" y="148" width="80" height="28" rx="4"/><text class="d-lab" x="62" y="166" text-anchor="middle">codec</text>
+          
+          <rect class="d-text" x="136" y="50" width="100" height="100" rx="4"/>
+          <g class="d-layers"><path d="M136 58.3h100M136 66.7h100M136 75.0h100M136 83.3h100M136 91.7h100M136 100.0h100M136 108.3h100M136 116.7h100M136 125.0h100M136 133.3h100M136 141.7h100"/></g>
+          <path class="d-fuseline" d="M136 100H236"/>
+          <rect class="d-pill" x="158" y="60" width="56" height="18" rx="9"/><text class="d-lab" x="186" y="73" text-anchor="middle">GPT-2</text>
+          <path class="d-fuseline" d="M62 148V106Q62 100 68 100H129"/>
+          <circle class="d-plus" cx="136" cy="100" r="7"/><text class="d-pl" x="136" y="104.5" text-anchor="middle">+</text>
+          <text class="d-small" x="241" y="98" text-anchor="start">middle</text><text class="d-small" x="241" y="111" text-anchor="start">layer</text>
+          <text class="d-out" x="186" y="20" text-anchor="middle">turn ends soon?</text>
+          <path class="d-arrow" d="M62 190V178M186 190V152M186 50V27"/>
+        </svg>
+        <figcaption><span class="key key-fusion"></span><b>Early fusion</b> does both in one model.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="howto" aria-labelledby="howto-h">
+    <h2 id="howto-h">How to read the examples</h2>
+    <div class="howto-fig" id="howto-fig" aria-hidden="true"></div>
+    <p class="hint">Press play, or click anywhere on a figure to listen from there.</p>
+  </section>
+
+  <section class="pick" aria-label="Examples">
+    <div class="tabs" role="tablist" id="tabs" aria-label="Choose an example"></div>
+    <div id="examples"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Every model's threshold is set so that it wastes the same amount of work (15&nbsp;%) on the test set.</p>
+    <p>Audio and transcripts: <a href="https://spokenwoz.github.io/SpokenWOZ-github.io/">SpokenWOZ</a> (Si et al., 2023), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

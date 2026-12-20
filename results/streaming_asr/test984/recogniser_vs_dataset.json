@@ -1,0 +1,1102 @@
+{
+  "set": "test984",
+  "dialogues": 984,
+  "recogniser": {
+    "repo": "kyutai/stt-1b-en_fr-candle",
+    "delay_s": 0.5,
+    "frame_rate": 12.5,
+    "flush_frames": 13,
+    "channel": 0,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "torch": "2.4.1+cu121",
+    "moshi": "0.2.13",
+    "dialogues": 984,
+    "words": 131265
+  },
+  "gate_s": 3.0,
+  "split_digits": true,
+  "units": {
+    "reference": 151993,
+    "match": 114810,
+    "substitution": 16732,
+    "deletion": 20451,
+    "insertion": 53343
+  },
+  "disagreement_pct": 59.56,
+  "disagreement_without_hesitations_pct": 58.82,
+  "hesitations": {
+    "in_dataset": 3957,
+    "missing": 3443,
+    "extra": 10
+  },
+  "per_dialogue_pct": {
+    "min": 1.2,
+    "median": 23.1,
+    "max": 660.9
+  },
+  "dataset_words": {
+    "match": 113693,
+    "sub": 16714,
+    "del": 20268
+  },
+  "recognised_words": 166342,
+  "loops": {
+    "loop_frames": 50,
+    "dialogues": 131,
+    "to_the_end": 131,
+    "dataset_words_inside": 7603,
+    "dataset_words": 150675,
+    "disagreement_without_loop_dialogues_pct": 26.85,
+    "list": [
+      {
+        "dialogue": "MUL0183",
+        "start_ms": 194860,
+        "events": 1,
+        "frames": 528,
+        "to_the_end": true,
+        "words_inside": 43
+      },
+      {
+        "dialogue": "MUL0193",
+        "start_ms": 166300,
+        "events": 1,
+        "frames": 1331,
+        "to_the_end": true,
+        "words_inside": 88
+      },
+      {
+        "dialogue": "MUL0234",
+        "start_ms": 203420,
+        "events": 1,
+        "frames": 237,
+        "to_the_end": true,
+        "words_inside": 18
+      },
+      {
+        "dialogue": "MUL0310",
+        "start_ms": 39980,
+        "events": 1,
+        "frames": 894,
+        "to_the_end": true,
+        "words_inside": 79
+      },
+      {
+        "dialogue": "MUL0472",
+        "start_ms": 147260,
+        "events": 1,
+        "frames": 217,
+        "to_the_end": true,
+        "words_inside": 18
+      },
+      {
+        "dialogue": "MUL0558",
+        "start_ms": 139900,
+        "events": 1,
+        "frames": 403,
+        "to_the_end": true,
+        "words_inside": 35
+      },
+      {
+        "dialogue": "MUL0563",
+        "start_ms": 220380,
+        "events": 1,
+        "frames": 412,
+        "to_the_end": true,
+        "words_inside": 32
+      },
+      {
+        "dialogue": "MUL0576",
+        "start_ms": 83820,
+        "events": 1,
+        "frames": 2115,
+        "to_the_end": true,
+        "words_inside": 159
+      },
+      {
+        "dialogue": "MUL0703",
+        "start_ms": 137980,
+        "events": 1,
+        "frames": 1708,
+        "to_the_end": true,
+        "words_inside": 113
+      },
+      {
+        "dialogue": "MUL0770",
+        "start_ms": 136940,
+        "events": 1,
+        "frames": 610,
+        "to_the_end": true,
+        "words_inside": 53
+      },
+      {
+        "dialogue": "MUL0784",
+        "start_ms": 261180,
+        "events": 1,
+        "frames": 322,
+        "to_the_end": true,
+        "words_inside": 17
+      },
+      {
+        "dialogue": "MUL0787",
+        "start_ms": 56300,
+        "events": 1,
+        "frames": 2129,
+        "to_the_end": true,
+        "words_inside": 100
+      },
+      {
+        "dialogue": "MUL0843",
+        "start_ms": 91900,
+        "events": 1,
+        "frames": 1257,
+        "to_the_end": true,
+        "words_inside": 79
+      },
+      {
+        "dialogue": "MUL0847",
+        "start_ms": 142220,
+        "events": 1,
+        "frames": 651,
+        "to_the_end": true,
+        "words_inside": 31
+      },
+      {
+        "dialogue": "MUL0880",
+        "start_ms": 143980,
+        "events": 1,
+        "frames": 465,
+        "to_the_end": true,
+        "words_inside": 27
+      },
+      {
+        "dialogue": "MUL0913",
+        "start_ms": 171580,
+        "events": 1,
+        "frames": 327,
+        "to_the_end": true,
+        "words_inside": 21
+      },
+      {
+        "dialogue": "MUL0916",
+        "start_ms": 201260,
+        "events": 1,
+        "frames": 280,
+        "to_the_end": true,
+        "words_inside": 10
+      },
+      {
+        "dialogue": "MUL0932",
+        "start_ms": 126780,
+        "events": 1,
+        "frames": 1261,
+        "to_the_end": true,
+        "words_inside": 101
+      },
+      {
+        "dialogue": "MUL0941",
+        "start_ms": 101740,
+        "events": 1,
+        "frames": 1738,
+        "to_the_end": true,
+        "words_inside": 130
+      },
+      {
+        "dialogue": "MUL0943",
+        "start_ms": 80540,
+        "events": 1,
+        "frames": 2334,
+        "to_the_end": true,
+        "words_inside": 179
+      },
+      {
+        "dialogue": "MUL0967",
+        "start_ms": 115020,
+        "events": 1,
+        "frames": 348,
+        "to_the_end": true,
+        "words_inside": 20
+      },
+      {
+        "dialogue": "MUL0974",
+        "start_ms": 57100,
+        "events": 1,
+        "frames": 1621,
+        "to_the_end": true,
+        "words_inside": 110
+      },
+      {
+        "dialogue": "MUL1085",
+        "start_ms": 151820,
+        "events": 1,
+        "frames": 356,
+        "to_the_end": true,
+        "words_inside": 20
+      },
+      {
+        "dialogue": "MUL1086",
+        "start_ms": 224220,
+        "events": 1,
+        "frames": 370,
+        "to_the_end": true,
+        "words_inside": 26
+      },
+      {
+        "dialogue": "MUL1089",
+        "start_ms": 143820,
+        "events": 1,
+        "frames": 427,
+        "to_the_end": true,
+        "words_inside": 32
+      },
+      {
+        "dialogue": "MUL1092",
+        "start_ms": 57180,
+        "events": 1,
+        "frames": 1454,
+        "to_the_end": true,
+        "words_inside": 121
+      },
+      {
+        "dialogue": "MUL1105",
+        "start_ms": 173500,
+        "events": 1,
+        "frames": 943,
+        "to_the_end": true,
+        "words_inside": 57
+      },
+      {
+        "dialogue": "MUL1106",
+        "start_ms": 101660,
+        "events": 1,
+        "frames": 1838,
+        "to_the_end": true,
+        "words_inside": 127
+      },
+      {
+        "dialogue": "MUL1110",
+        "start_ms": 75260,
+        "events": 1,
+        "frames": 1959,
+        "to_the_end": true,
+        "words_inside": 149
+      },
+      {
+        "dialogue": "MUL1175",
+        "start_ms": 189980,
+        "events": 1,
+        "frames": 714,
+        "to_the_end": true,
+        "words_inside": 60
+      },
+      {
+        "dialogue": "MUL1192",
+        "start_ms": 103900,
+        "events": 1,
+        "frames": 868,
+        "to_the_end": true,
+        "words_inside": 68
+      },
+      {
+        "dialogue": "MUL1263",
+        "start_ms": 64140,
+        "events": 1,
+        "frames": 1054,
+        "to_the_end": true,
+        "words_inside": 85
+      },
+      {
+        "dialogue": "MUL1264",
+        "start_ms": 36380,
+        "events": 1,
+        "frames": 1791,
+        "to_the_end": true,
+        "words_inside": 169
+      },
+      {
+        "dialogue": "MUL1297",
+        "start_ms": 93980,
+        "events": 1,
+        "frames": 531,
+        "to_the_end": true,
+        "words_inside": 43
+      },
+      {
+        "dialogue": "MUL1306",
+        "start_ms": 152300,
+        "events": 1,
+        "frames": 438,
+        "to_the_end": true,
+        "words_inside": 36
+      },
+      {
+        "dialogue": "MUL1371",
+        "start_ms": 115580,
+        "events": 1,
+        "frames": 555,
+        "to_the_end": true,
+        "words_inside": 31
+      },
+      {
+        "dialogue": "MUL1462",
+        "start_ms": 127740,
+        "events": 1,
+        "frames": 958,
+        "to_the_end": true,
+        "words_inside": 59
+      },
+      {
+        "dialogue": "MUL1493",
+        "start_ms": 122060,
+        "events": 1,
+        "frames": 473,
+        "to_the_end": true,
+        "words_inside": 40
+      },
+      {
+        "dialogue": "MUL1525",
+        "start_ms": 167260,
+        "events": 1,
+        "frames": 183,
+        "to_the_end": true,
+        "words_inside": 17
+      },
+      {
+        "dialogue": "MUL1550",
+        "start_ms": 222700,
+        "events": 1,
+        "frames": 245,
+        "to_the_end": true,
+        "words_inside": 12
+      },
+      {
+        "dialogue": "MUL1553",
+        "start_ms": 192540,
+        "events": 1,
+        "frames": 316,
+        "to_the_end": true,
+        "words_inside": 17
+      },
+      {
+        "dialogue": "MUL1640",
+        "start_ms": 201900,
+        "events": 1,
+        "frames": 387,
+        "to_the_end": true,
+        "words_inside": 27
+      },
+      {
+        "dialogue": "MUL1855",
+        "start_ms": 68860,
+        "events": 1,
+        "frames": 2225,
+        "to_the_end": true,
+        "words_inside": 201
+      },
+      {
+        "dialogue": "MUL1865",
+        "start_ms": 124940,
+        "events": 1,
+        "frames": 729,
+        "to_the_end": true,
+        "words_inside": 49
+      },
+      {
+        "dialogue": "MUL1921",
+        "start_ms": 113500,
+        "events": 1,
+        "frames": 1305,
+        "to_the_end": true,
+        "words_inside": 136
+      },
+      {
+        "dialogue": "MUL1943",
+        "start_ms": 189420,
+        "events": 1,
+        "frames": 468,
+        "to_the_end": true,
+        "words_inside": 27
+      },
+      {
+        "dialogue": "MUL1947",
+        "start_ms": 188620,
+        "events": 1,
+        "frames": 360,
+        "to_the_end": true,
+        "words_inside": 21
+      },
+      {
+        "dialogue": "MUL1954",
+        "start_ms": 202380,
+        "events": 1,
+        "frames": 408,
+        "to_the_end": true,
+        "words_inside": 28
+      },
+      {
+        "dialogue": "MUL1958",
+        "start_ms": 247260,
+        "events": 1,
+        "frames": 267,
+        "to_the_end": true,
+        "words_inside": 20
+      },
+      {
+        "dialogue": "MUL1995",
+        "start_ms": 115420,
+        "events": 1,
+        "frames": 362,
+        "to_the_end": true,
+        "words_inside": 35
+      },
+      {
+        "dialogue": "MUL2009",
+        "start_ms": 125660,
+        "events": 1,
+        "frames": 164,
+        "to_the_end": true,
+        "words_inside": 16
+      },
+      {
+        "dialogue": "MUL2077",
+        "start_ms": 149820,
+        "events": 1,
+        "frames": 401,
+        "to_the_end": true,
+        "words_inside": 33
+      },
+      {
+        "dialogue": "MUL2137",
+        "start_ms": 122460,
+        "events": 1,
+        "frames": 656,
+        "to_the_end": true,
+        "words_inside": 25
+      },
+      {
+        "dialogue": "MUL2138",
+        "start_ms": 58940,
+        "events": 1,
+        "frames": 2112,
+        "to_the_end": true,
+        "words_inside": 106
+      },
+      {
+        "dialogue": "MUL2177",
+        "start_ms": 160140,
+        "events": 1,
+        "frames": 974,
+        "to_the_end": true,
+        "words_inside": 44
+      },
+      {
+        "dialogue": "MUL2179",
+        "start_ms": 176220,
+        "events": 1,
+        "frames": 574,
+        "to_the_end": true,
+        "words_inside": 20
+      },
+      {
+        "dialogue": "MUL2225",
+        "start_ms": 142300,
+        "events": 1,
+        "frames": 312,
+        "to_the_end": true,
+        "words_inside": 28
+      },
+      {
+        "dialogue": "MUL2411",
+        "start_ms": 84940,
+        "events": 1,
+        "frames": 817,
+        "to_the_end": true,
+        "words_inside": 58
+      },
+      {
+        "dialogue": "MUL2433",
+        "start_ms": 143340,
+        "events": 1,
+        "frames": 381,
+        "to_the_end": true,
+        "words_inside": 28
+      },
+      {
+        "dialogue": "MUL2434",
+        "start_ms": 58540,
+        "events": 1,
+        "frames": 1518,
+        "to_the_end": true,
+        "words_inside": 149
+      },
+      {
+        "dialogue": "MUL2497",
+        "start_ms": 81900,
+        "events": 1,
+        "frames": 493,
+        "to_the_end": true,
+        "words_inside": 33
+      },
+      {
+        "dialogue": "MUL2499",
+        "start_ms": 42780,
+        "events": 1,
+        "frames": 890,
+        "to_the_end": true,
+        "words_inside": 76
+      },
+      {
+        "dialogue": "MUL2530",
+        "start_ms": 62780,
+        "events": 1,
+        "frames": 1284,
+        "to_the_end": true,
+        "words_inside": 137
+      },
+      {
+        "dialogue": "MUL2552",
+        "start_ms": 146700,
+        "events": 1,
+        "frames": 613,
+        "to_the_end": true,
+        "words_inside": 40
+      },
+      {
+        "dialogue": "MUL2555",
+        "start_ms": 134620,
+        "events": 1,
+        "frames": 904,
+        "to_the_end": true,
+        "words_inside": 61
+      },
+      {
+        "dialogue": "MUL2605",
+        "start_ms": 58940,
+        "events": 1,
+        "frames": 1359,
+        "to_the_end": true,
+        "words_inside": 99
+      },
+      {
+        "dialogue": "MUL2660",
+        "start_ms": 152300,
+        "events": 1,
+        "frames": 283,
+        "to_the_end": true,
+        "words_inside": 12
+      },
+      {
+        "dialogue": "MUL2682",
+        "start_ms": 79420,
+        "events": 1,
+        "frames": 1500,
+        "to_the_end": true,
+        "words_inside": 119
+      },
+      {
+        "dialogue": "MUL2711",
+        "start_ms": 121100,
+        "events": 1,
+        "frames": 504,
+        "to_the_end": true,
+        "words_inside": 33
+      },
+      {
+        "dialogue": "MUL2772",
+        "start_ms": 123340,
+        "events": 1,
+        "frames": 1363,
+        "to_the_end": true,
+        "words_inside": 66
+      },
+      {
+        "dialogue": "MUL2773",
+        "start_ms": 96540,
+        "events": 1,
+        "frames": 1032,
+        "to_the_end": true,
+        "words_inside": 35
+      },
+      {
+        "dialogue": "MUL2779",
+        "start_ms": 66220,
+        "events": 1,
+        "frames": 1609,
+        "to_the_end": true,
+        "words_inside": 79
+      },
+      {
+        "dialogue": "MUL2787",
+        "start_ms": 109340,
+        "events": 1,
+        "frames": 1352,
+        "to_the_end": true,
+        "words_inside": 76
+      },
+      {
+        "dialogue": "MUL2795",
+        "start_ms": 33260,
+        "events": 1,
+        "frames": 1529,
+        "to_the_end": true,
+        "words_inside": 96
+      },
+      {
+        "dialogue": "MUL2800",
+        "start_ms": 55500,
+        "events": 1,
+        "frames": 911,
+        "to_the_end": true,
+        "words_inside": 49
+      },
+      {
+        "dialogue": "MUL2845",
+        "start_ms": 155020,
+        "events": 1,
+        "frames": 915,
+        "to_the_end": true,
+        "words_inside": 43
+      },
+      {
+        "dialogue": "MUL2860",
+        "start_ms": 85340,
+        "events": 1,
+        "frames": 477,
+        "to_the_end": true,
+        "words_inside": 30
+      },
+      {
+        "dialogue": "MUL2871",
+        "start_ms": 155100,
+        "events": 1,
+        "frames": 346,
+        "to_the_end": true,
+        "words_inside": 23
+      },
+      {
+        "dialogue": "MUL3016",
+        "start_ms": 44140,
+        "events": 1,
+        "frames": 804,
+        "to_the_end": true,
+        "words_inside": 56
+      },
+      {
+        "dialogue": "MUL3068",
+        "start_ms": 125740,
+        "events": 1,
+        "frames": 582,
+        "to_the_end": true,
+        "words_inside": 51
+      },
+      {
+        "dialogue": "MUL3075",
+        "start_ms": 169340,
+        "events": 1,
+        "frames": 834,
+        "to_the_end": true,
+        "words_inside": 66
+      },
+      {
+        "dialogue": "MUL3156",
+        "start_ms": 63740,
+        "events": 1,
+        "frames": 1358,
+        "to_the_end": true,
+        "words_inside": 108
+      },
+      {
+        "dialogue": "MUL3243",
+        "start_ms": 65020,
+        "events": 1,
+        "frames": 163,
+        "to_the_end": true,
+        "words_inside": 14
+      },
+      {
+        "dialogue": "MUL3294",
+        "start_ms": 74380,
+        "events": 1,
+        "frames": 1905,
+        "to_the_end": true,
+        "words_inside": 154
+      },
+      {
+        "dialogue": "MUL3323",
+        "start_ms": 20780,
+        "events": 1,
+        "frames": 2683,
+        "to_the_end": true,
+        "words_inside": 256
+      },
+      {
+        "dialogue": "MUL3327",
+        "start_ms": 163180,
+        "events": 1,
+        "frames": 856,
+        "to_the_end": true,
+        "words_inside": 77
+      },
+      {
+        "dialogue": "MUL3333",
+        "start_ms": 148780,
+        "events": 1,
+        "frames": 778,
+        "to_the_end": true,
+        "words_inside": 58
+      },
+      {
+        "dialogue": "MUL3346",
+        "start_ms": 58940,
+        "events": 1,
+        "frames": 893,
+        "to_the_end": true,
+        "words_inside": 85
+      },
+      {
+        "dialogue": "MUL3387",
+        "start_ms": 123900,
+        "events": 1,
+        "frames": 1382,
+        "to_the_end": true,
+        "words_inside": 64
+      },
+      {
+        "dialogue": "MUL3408",
+        "start_ms": 78140,
+        "events": 1,
+        "frames": 1775,
+        "to_the_end": true,
+        "words_inside": 86
+      },
+      {
+        "dialogue": "MUL3549",
+        "start_ms": 166140,
+        "events": 1,
+        "frames": 838,
+        "to_the_end": true,
+        "words_inside": 56
+      },
+      {
+        "dialogue": "MUL3571",
+        "start_ms": 60540,
+        "events": 1,
+        "frames": 1064,
+        "to_the_end": true,
+        "words_inside": 82
+      },
+      {
+        "dialogue": "MUL3572",
+        "start_ms": 143740,
+        "events": 1,
+        "frames": 412,
+        "to_the_end": true,
+        "words_inside": 27
+      },
+      {
+        "dialogue": "MUL3575",
+        "start_ms": 66620,
+        "events": 1,
+        "frames": 1343,
+        "to_the_end": true,
+        "words_inside": 73
+      },
+      {
+        "dialogue": "MUL3615",
+        "start_ms": 73180,
+        "events": 1,
+        "frames": 543,
+        "to_the_end": true,
+        "words_inside": 25
+      },
+      {
+        "dialogue": "MUL3756",
+        "start_ms": 197340,
+        "events": 1,
+        "frames": 302,
+        "to_the_end": true,
+        "words_inside": 17
+      },
+      {
+        "dialogue": "MUL3774",
+        "start_ms": 177820,
+        "events": 1,
+        "frames": 456,
+        "to_the_end": true,
+        "words_inside": 26
+      },
+      {
+        "dialogue": "MUL3778",
+        "start_ms": 180300,
+        "events": 1,
+        "frames": 516,
+        "to_the_end": true,
+        "words_inside": 29
+      },
+      {
+        "dialogue": "MUL3814",
+        "start_ms": 70620,
+        "events": 1,
+        "frames": 995,
+        "to_the_end": true,
+        "words_inside": 95
+      },
+      {
+        "dialogue": "MUL3831",
+        "start_ms": 113020,
+        "events": 1,
+        "frames": 1597,
+        "to_the_end": true,
+        "words_inside": 110
+      },
+      {
+        "dialogue": "MUL3834",
+        "start_ms": 162540,
+        "events": 1,
+        "frames": 575,
+        "to_the_end": true,
+        "words_inside": 43
+      },
+      {
+        "dialogue": "SNG0001",
+        "start_ms": 93340,
+        "events": 1,
+        "frames": 420,
+        "to_the_end": true,
+        "words_inside": 32
+      },
+      {
+        "dialogue": "SNG0094",
+        "start_ms": 65980,
+        "events": 1,
+        "frames": 646,
+        "to_the_end": true,
+        "words_inside": 44
+      },
+      {
+        "dialogue": "SNG0095",
+        "start_ms": 103500,
+        "events": 1,
+        "frames": 470,
+        "to_the_end": true,
+        "words_inside": 35
+      },
+      {
+        "dialogue": "SNG0105",
+        "start_ms": 40940,
+        "events": 1,
+        "frames": 343,
+        "to_the_end": true,
+        "words_inside": 24
+      },
+      {
+        "dialogue": "SNG0178",
+        "start_ms": 149660,
+        "events": 1,
+        "frames": 302,
+        "to_the_end": true,
+        "words_inside": 26
+      },
+      {
+        "dialogue": "SNG0366",
+        "start_ms": 50380,
+        "events": 1,
+        "frames": 674,
+        "to_the_end": true,
+        "words_inside": 42
+      },
+      {
+        "dialogue": "SNG0374",
+        "start_ms": 73900,
+        "events": 1,
+        "frames": 672,
+        "to_the_end": true,
+        "words_inside": 52
+      },
+      {
+        "dialogue": "SNG0400",
+        "start_ms": 55900,
+        "events": 1,
+        "frames": 226,
+        "to_the_end": true,
+        "words_inside": 18
+      },
+      {
+        "dialogue": "SNG0512",
+        "start_ms": 41980,
+        "events": 1,
+        "frames": 404,
+        "to_the_end": true,
+        "words_inside": 52
+      },
+      {
+        "dialogue": "SNG0632",
+        "start_ms": 155500,
+        "events": 1,
+        "frames": 317,
+        "to_the_end": true,
+        "words_inside": 15
+      },
+      {
+        "dialogue": "SNG0634",
+        "start_ms": 68700,
+        "events": 1,
+        "frames": 1897,
+        "to_the_end": true,
+        "words_inside": 112
+      },
+      {
+        "dialogue": "SNG0786",
+        "start_ms": 42700,
+        "events": 1,
+        "frames": 1048,
+        "to_the_end": true,
+        "words_inside": 95
+      },
+      {
+        "dialogue": "SNG0811",
+        "start_ms": 26300,
+        "events": 1,
+        "frames": 710,
+        "to_the_end": true,
+        "words_inside": 70
+      },
+      {
+        "dialogue": "SNG0954",
+        "start_ms": 54860,
+        "events": 1,
+        "frames": 349,
+        "to_the_end": true,
+        "words_inside": 32
+      },
+      {
+        "dialogue": "SNG1099",
+        "start_ms": 55100,
+        "events": 1,
+        "frames": 362,
+        "to_the_end": true,
+        "words_inside": 18
+      },
+      {
+        "dialogue": "SNG1142",
+        "start_ms": 115100,
+        "events": 1,
+        "frames": 449,
+        "to_the_end": true,
+        "words_inside": 29
+      },
+      {
+        "dialogue": "SNG1222",
+        "start_ms": 143740,
+        "events": 1,
+        "frames": 839,
+        "to_the_end": true,
+        "words_inside": 76
+      },
+      {
+        "dialogue": "SNG1288",
+        "start_ms": 37580,
+        "events": 1,
+        "frames": 527,
+        "to_the_end": true,
+        "words_inside": 31
+      },
+      {
+        "dialogue": "SNG1289",
+        "start_ms": 53580,
+        "events": 1,
+        "frames": 157,
+        "to_the_end": true,
+        "words_inside": 7
+      },
+      {
+        "dialogue": "SNG1325",
+        "start_ms": 40140,
+        "events": 1,
+        "frames": 321,
+        "to_the_end": true,
+        "words_inside": 28
+      },
+      {
+        "dialogue": "SNG1335",
+        "start_ms": 76060,
+        "events": 1,
+        "frames": 569,
+        "to_the_end": true,
+        "words_inside": 36
+      },
+      {
+        "dialogue": "SNG1356",
+        "start_ms": 62460,
+        "events": 1,
+        "frames": 258,
+        "to_the_end": true,
+        "words_inside": 22
+      },
+      {
+        "dialogue": "SNG1362",
+        "start_ms": 57740,
+        "events": 1,
+        "frames": 247,
+        "to_the_end": true,
+        "words_inside": 22
+      },
+      {
+        "dialogue": "SNG1456",
+        "start_ms": 41020,
+        "events": 1,
+        "frames": 437,
+        "to_the_end": true,
+        "words_inside": 23
+      },
+      {
+        "dialogue": "SNG1511",
+        "start_ms": 42540,
+        "events": 1,
+        "frames": 510,
+        "to_the_end": true,
+        "words_inside": 30
+      },
+      {
+        "dialogue": "SNG1515",
+        "start_ms": 53500,
+        "events": 1,
+        "frames": 617,
+        "to_the_end": true,
+        "words_inside": 34
+      },
+      {
+        "dialogue": "SNG1525",
+        "start_ms": 85980,
+        "events": 1,
+        "frames": 544,
+        "to_the_end": true,
+        "words_inside": 37
+      },
+      {
+        "dialogue": "SNG1543",
+        "start_ms": 40140,
+        "events": 1,
+        "frames": 493,
+        "to_the_end": true,
+        "words_inside": 33
+      },
+      {
+        "dialogue": "SNG1563",
+        "start_ms": 49180,
+        "events": 1,
+        "frames": 740,
+        "to_the_end": true,
+        "words_inside": 42
+      },
+      {
+        "dialogue": "SNG1644",
+        "start_ms": 69580,
+        "events": 1,
+        "frames": 470,
+        "to_the_end": true,
+        "words_inside": 38
+      }
+    ]
+  }
+}

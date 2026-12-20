@@ -1,0 +1,78 @@
+{
+  "set": "test50",
+  "dialogues": 50,
+  "recogniser": {
+    "repo": "kyutai/stt-1b-en_fr-candle",
+    "delay_s": 0.5,
+    "frame_rate": 12.5,
+    "flush_frames": 13,
+    "channel": 0,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "torch": "2.4.1+cu121",
+    "moshi": "0.2.13",
+    "dialogues": 50,
+    "words": 9418
+  },
+  "gate_s": 3.0,
+  "split_digits": true,
+  "units": {
+    "reference": 10822,
+    "match": 7753,
+    "substitution": 1474,
+    "deletion": 1595,
+    "insertion": 1460
+  },
+  "disagreement_pct": 41.85,
+  "disagreement_without_hesitations_pct": 39.73,
+  "hesitations": {
+    "in_dataset": 480,
+    "missing": 418,
+    "extra": 2
+  },
+  "per_dialogue_pct": {
+    "min": 6.6,
+    "median": 23.6,
+    "max": 193.0
+  },
+  "dataset_words": {
+    "match": 7677,
+    "sub": 1470,
+    "del": 1579
+  },
+  "recognised_words": 10084,
+  "loops": {
+    "loop_frames": 50,
+    "dialogues": 3,
+    "to_the_end": 3,
+    "dataset_words_inside": 93,
+    "dataset_words": 10726,
+    "disagreement_without_loop_dialogues_pct": 34.37,
+    "list": [
+      {
+        "dialogue": "MUL0193",
+        "start_ms": 226460,
+        "events": 1,
+        "frames": 579,
+        "to_the_end": true,
+        "words_inside": 44
+      },
+      {
+        "dialogue": "MUL0229",
+        "start_ms": 214940,
+        "events": 1,
+        "frames": 289,
+        "to_the_end": true,
+        "words_inside": 31
+      },
+      {
+        "dialogue": "MUL0234",
+        "start_ms": 203420,
+        "events": 1,
+        "frames": 237,
+        "to_the_end": true,
+        "words_inside": 18
+      }
+    ]
+  }
+}

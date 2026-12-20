@@ -1,0 +1,10 @@
+{
+  "ckpt": "output/tlm/h640/dmix/best",
+  "delay_ms": 720,
+  "dialogues": 1000,
+  "turns_scored": 15335,
+  "decisions": 736341,
+  "pos_frac": 0.19045116007328033,
+  "frame_auc": 0.639766336351148,
+  "skipped": []
+}

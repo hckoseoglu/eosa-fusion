@@ -1,0 +1,36 @@
+# Python virtual environment & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.egg-info/
+
+# Downloaded datasets & generated artifacts (regenerable; too large for git).
+# Anchored to the repo root on purpose: an unanchored "data/" would also hide src/data/ and configs/data/.
+/data/
+/output/
+
+# Large binaries (belt-and-suspenders in case any land outside data/)
+*.zip
+*.tar
+*.tar.gz
+*.wav
+*.onnx
+*.safetensors
+
+# Scratch files, logs, local experiment junk
+scratch_*
+*.log
+
+# OS
+.DS_Store
+
+
+# Private working material (kept in the private development repository only)
+CLAUDE.md
+.claude/
+.hpc.env
+/docs/

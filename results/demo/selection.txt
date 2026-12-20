@@ -1,0 +1,114 @@
+# demo: candidate turns per example type at h = 480 ms, thresholds at ERC 15 (audio 0.2167, text 0.1667, fusion 0.0833, text_d0 0.1667, text_d480 0.1833).
+# Pool: user turns of 2.0-6.0 s in the 984 test dialogues without names / numbers / spelling (AVOID).
+# Outcome of a model = its first fire: X s too early (before the window), on time (first two frames of the window), X s late
+# (later in the window), never fires.  To show another turn: EXAMPLES[<type>]['turn'] = (dialogue, turn) in src/demo/build_site.py.
+# python src/demo/build_site.py --stages candidates
+
+## audio_wins: 8 listed; shown: MUL0854 turn 24
+why: the 'short yes' case of the brief: the turn is a backchannel ('ya', over the system's speech) and 'okay'; the text model stays near 0.06 for the whole turn, the audio model and early fusion cross in the window's first frames. The other candidates end with complete requests, where the text model's silence is less telling. As in every audio-wins turn of the pool, the last word ('okay') reaches the text model only after the end (its dataset end time is 0.24 s after the VAD end)
+1. MUL0854 turn 24  3.12 s   2 words  level 59.7 dB  score 0.78  <- shown
+   audio: on time | text: never fires | fusion: on time | text_d0: never fires | text_d480: never fires
+   "Ya.  okay."
+2. MUL3023 turn 16  2.64 s   7 words  level 59.0 dB  score 0.78
+   audio: on time | text: never fires | fusion: on time | text_d0: never fires | text_d480: never fires
+   "Okay.  i'm also looking for a trained."
+3. MUL3018 turn  8  4.64 s   8 words  level 58.6 dB  score 0.78
+   audio: on time | text: never fires | fusion: on time | text_d0: never fires | text_d480: never fires
+   "Okay.  um i'm also looking for a train."
+4. MUL1706 turn  4  3.28 s   7 words  level 54.2 dB  score 0.78
+   audio: on time | text: never fires | fusion: on time | text_d0: 0.40 s late | text_d480: never fires
+   "Um.  uh, yes, i'm looking for train."
+5. MUL0406 turn 30  2.88 s   6 words  level 52.3 dB  score 0.78
+   audio: on time | text: never fires | fusion: on time | text_d0: never fires | text_d480: never fires
+   "Well.  hm. i will leave tomorrow."
+6. MUL0540 turn 26  2.40 s   7 words  level 51.4 dB  score 0.78
+   audio: on time | text: never fires | fusion: on time | text_d0: never fires | text_d480: 0.16 s late
+   "Okay, i will visit the place myself."
+7. MUL3110 turn 34  2.16 s   7 words  level 46.9 dB  score 0.78
+   audio: on time | text: never fires | fusion: on time | text_d0: never fires | text_d480: never fires
+   "I would like to book a train."
+8. MUL0625 turn 32  2.16 s   9 words  level 46.0 dB  score 0.78
+   audio: on time | text: never fires | fusion: on time | text_d0: never fires | text_d480: on time
+   "Yes, i like to go to a park, please."
+
+## text_wins: 8 listed; shown: MUL0686 turn 16
+why: the only listed candidate where all three criteria hold and early fusion is also on time (no third behaviour to explain); the audio model's early fire falls inside the 0.44 s pause; natural booking request. MUL1668 turn 10 is an ASR fragment ('about the train i d'), MUL3492 turn 46 has early fusion early by 1.5 s
+1. MUL1668 turn 10  4.96 s   6 words  level 53.1 dB  score 3.22 pause 3.22 s
+   audio: 4.2 s too early | text: on time | fusion: 0.3 s too early | text_d0: never fires | text_d480: never fires
+   "Uh.  about the train i d."
+2. MUL3492 turn 46  5.12 s  15 words  level 57.2 dB  score 1.42 pause 0.92 s (audio fires in it)
+   audio: 2.7 s too early | text: on time | fusion: 1.5 s too early | text_d0: on time | text_d480: 0.24 s late
+   "Hello.  could you kindly help me book the taxi to commute between the two places."
+3. MUL0686 turn 16  3.60 s  11 words  level 41.3 dB  score 1.24 pause 0.44 s (audio fires in it)  <- shown
+   audio: 1.2 s too early | text: on time | fusion: on time | text_d0: on time | text_d480: 0.24 s late
+   "Okay, thanks. and i want to book it for five people."
+4. MUL0822 turn 14  5.92 s  12 words  level 53.8 dB  score 1.06 pause 0.56 s (audio fires in it)
+   audio: 2.2 s too early | text: on time | fusion: 0.2 s too early | text_d0: on time | text_d480: 1.9 s too early
+   "Yes. um, the trench will leave after.  and should leave on friday."
+5. MUL1525 turn 30  4.16 s  13 words  level 41.7 dB  score 1.14 pause 0.34 s (audio fires in it)
+   audio: 1.0 s too early | text: on time | fusion: on time | text_d0: 0.24 s late | text_d480: 2.0 s too early
+   "Okay. is it going to arrive at the restaurant by the book time."
+6. MUL1943 turn 28  4.40 s   7 words  level 37.5 dB  score 0.96 pause 0.46 s (audio fires in it)
+   audio: 2.0 s too early | text: on time | fusion: 1.2 s too early | text_d0: 0.1 s too early | text_d480: 0.5 s too early
+   "Okay, sure. my name is javier uber."
+7. MUL3059 turn 14  5.20 s  12 words  level 35.2 dB  score 0.98 pause 0.48 s (audio fires in it)
+   audio: 2.1 s too early | text: on time | fusion: 1.3 s too early | text_d0: 0.2 s too early | text_d480: 0.2 s too early
+   "I'm looking to dine at a restaurant in the expensive price range."
+8. MUL0396 turn 20  5.04 s   8 words  level 51.5 dB  score 0.90 pause 0.40 s (audio fires in it)
+   audio: 1.4 s too early | text: on time | fusion: 2.9 s too early | text_d0: on time | text_d480: 0.2 s too early
+   "Uh, and i want to leave on friday."
+
+## fusion_fixes: 8 listed; shown: MUL0115 turn 2
+why: audio early (in the slow, hesitant first half of the request), text silent, early fusion crosses at the first frame of the window and climbs to 0.96; the clearest fusion curve of the list. SNG0009 turn 0 (a greeting, text early) and MUL0132 turn 16 (a name) passed over; runner-up MUL0687 turn 16, whose fusion curve only just crosses
+1. SNG0009 turn  0  4.32 s   6 words  level 78.1 dB  score 2.48
+   audio: never fires | text: 2.3 s too early | fusion: on time | text_d0: 2.3 s too early | text_d480: 1.8 s too early
+   "Hi, hello, good morning.  good morning."
+2. MUL0132 turn 16  5.76 s   9 words  level 52.6 dB  score 2.48
+   audio: 2.4 s too early | text: never fires | fusion: on time | text_d0: 0.32 s late | text_d480: 0.5 s too early
+   "Yes, of of course.  my name is.  crawl also."
+3. MUL0115 turn  2  5.52 s  13 words  level 48.0 dB  score 2.48  <- shown
+   audio: 2.1 s too early | text: never fires | fusion: on time | text_d0: never fires | text_d480: 0.40 s late
+   "Uh, could you please assist me, um.  then looking for a train, please."
+4. MUL0687 turn 16  5.92 s  13 words  level 40.1 dB  score 2.48
+   audio: 2.4 s too early | text: never fires | fusion: on time | text_d0: never fires | text_d480: 1.0 s too early
+   "Okay, great. and i want to book it for me and my parents."
+5. MUL2077 turn  2  5.92 s  16 words  level 38.0 dB  score 2.48
+   audio: 3.5 s too early | text: never fires | fusion: on time | text_d0: never fires | text_d480: never fires
+   "Hi, i'm looking for a recommendation for a restaurant serving indian.  in a modern price range."
+6. MUL3042 turn 14  5.52 s  13 words  level 32.9 dB  score 2.48
+   audio: 2.0 s too early | text: never fires | fusion: on time | text_d0: never fires | text_d480: 0.6 s too early
+   "Okay, thanks. um and i'm also looking to get information on local attractions."
+7. MUL3408 turn  2  4.56 s  13 words  level 32.3 dB  score 2.48
+   audio: 2.4 s too early | text: never fires | fusion: on time | text_d0: never fires | text_d480: never fires
+   "I'm a planning a trip to cambridge and i'm looking for a train."
+8. SNG0811 turn  4  4.48 s  12 words  level 42.9 dB  score 2.40
+   audio: 2.0 s too early | text: 0.40 s late | fusion: on time | text_d0: 0.40 s late | text_d480: on time
+   "Um let me check. i think the name is called lavelle lodge."
+
+## asr_delay: 8 listed; shown: MUL1732 turn 20
+why: the delay effect in one word: at 0 ms 'six' arrives at the window's first frame and the probability jumps over the threshold; at 480 ms it arrives in the last frame of the turn and 'of them' never arrives. MUL1712 turn 4 (top score) is an ASR fragment; runner-up MUL3292 turn 44 ('Yes, and it should be a four star'), same outcome, smaller jump
+1. MUL1712 turn  4  4.24 s   7 words  level 55.4 dB  score 0.40
+   audio: on time | text: 1.4 s too early | fusion: 0.6 s too early | text_d0: on time | text_d480: 0.40 s late
+   "Um yes.  are you looking for a."
+2. MUL1732 turn 20  3.36 s   9 words  level 51.2 dB  score 0.40  <- shown
+   audio: 0.16 s late | text: 0.1 s too early | fusion: on time | text_d0: on time | text_d480: 0.40 s late
+   "Let me count. it will be six of them."
+3. MUL2043 turn 22  5.28 s  11 words  level 50.2 dB  score 0.40
+   audio: 1.0 s too early | text: on time | fusion: on time | text_d0: on time | text_d480: 0.40 s late
+   "The train should be.  should depart from knowledge going to cambridge."
+4. SNG0505 turn 14  2.80 s   7 words  level 49.7 dB  score 0.40
+   audio: 0.1 s too early | text: 0.2 s too early | fusion: 0.8 s too early | text_d0: on time | text_d480: 0.40 s late
+   "Okay. uh, does it include free bank."
+5. MUL0002 turn 38  5.84 s  17 words  level 48.9 dB  score 0.40
+   audio: 0.6 s too early | text: on time | fusion: on time | text_d0: on time | text_d480: 0.40 s late
+   "Um i need to.  i need to make sure it arrives the restaurant by the book time."
+6. MUL3292 turn 44  2.48 s   8 words  level 48.6 dB  score 0.40
+   audio: 0.24 s late | text: 0.32 s late | fusion: 0.16 s late | text_d0: on time | text_d480: 0.40 s late
+   "Yes, and it should be a four star."
+7. MUL3713 turn 14  5.68 s  17 words  level 48.2 dB  score 0.40
+   audio: 3.1 s too early | text: 0.1 s too early | fusion: 2.0 s too early | text_d0: on time | text_d480: 0.40 s late
+   "Um i'd like to travel on thursday and the train can leave anytime after half a smile."
+8. MUL0068 turn 22  2.64 s   6 words  level 43.8 dB  score 0.40
+   audio: 0.2 s too early | text: on time | fusion: 0.9 s too early | text_d0: on time | text_d480: 0.40 s late
+   "Yes, ma'am, please get the contact."
+

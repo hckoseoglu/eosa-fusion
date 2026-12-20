@@ -1,0 +1,32 @@
+# SpokenWOZ word timestamps vs acoustics, user turns of the test set (src/experiments/exp0_dataset_stats.py)
+
+1. ASR segment vs VAD-refined turn (17782 user turns in 1000 dialogues; 0 dialogues skipped for turn-count mismatch)
+   first BeginTime - VAD start: median -0.322 s (p5 -0.418, p95 -0.226); negative (ASR starts earlier) in 99.2% of turns
+   last EndTime  - VAD end:    median +0.230 s (p5 +0.092, p95 +0.332); positive (ASR ends later)  in 98.1% of turns
+
+2. Adjacent words inside a user turn (17782 turns, 134194 word pairs)
+   gap == 0 (contiguous): 96.6% of pairs; turns (>= 2 words) with every pair contiguous: 13414
+   gap > 80 ms: 1.5%, > 320 ms: 0.9%, > 640 ms: 0.5%
+
+3. Word durations in the 13414 fully contiguous turns, as multiples of the turn's shortest word (the unit)
+   every word's duration is an integer multiple of the unit (within 10 %): 98.9% of these turns
+   unit: median 318 ms, p10 230, p90 513 ms
+   units per word by letter count (median [p10-p90], n):
+      1 letters: 1 [1-1]  n=13380
+      2 letters: 1 [1-1]  n=18779
+      3 letters: 1 [1-1]  n=22548
+      4 letters: 1 [1-1]  n=19072
+      5 letters: 2 [1-2]  n=11108
+      6 letters: 2 [2-2]  n=7954
+      7 letters: 2 [2-2]  n=5320
+      8 letters: 3 [2-3]  n=1584
+      9 letters: 3 [3-3]  n=1822
+     10 letters: 3 [3-3]  n=1086
+     11 letters: 4 [3-4]  n=539
+     12 letters: 4 [4-4]  n=61
+     13 letters: 4 [4-4]  n=52
+     14 letters: 4 [4-5]  n=66
+
+4. Positive gaps (4554 pairs, 3.4% of all pairs): median 60 ms, p25 30, p75 340, p95 1990 ms
+   => pauses inside a turn are almost never visible in the word times; a run of word-free frames in the text stream
+      is (nearly always) the end of an ASR segment, not a hesitation.

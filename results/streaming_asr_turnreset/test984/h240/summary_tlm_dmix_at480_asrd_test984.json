@@ -1,0 +1,13 @@
+{
+  "ckpt": "output/tlm/h240/dmix/best",
+  "delay_ms": 480,
+  "dialogues": 984,
+  "turns_scored": 15166,
+  "decisions": 731359,
+  "pos_frac": 0.07215334475040436,
+  "frame_auc": 0.636309081269394,
+  "skipped": [],
+  "words_delivered_frac": 0.645154773426664,
+  "stream": "output/asr/kyutai_stt1b_turnreset/test984/stream_asr.json",
+  "stream_clock": "delay"
+}

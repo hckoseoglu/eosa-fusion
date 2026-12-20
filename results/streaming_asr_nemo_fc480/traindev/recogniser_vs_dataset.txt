@@ -1,0 +1,24 @@
+# exp8 align: sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms against the dataset transcript, user channel, set traindev (4700 dialogues).
+# The dataset transcript is itself an OFFLINE recogniser's output, so this is a disagreement rate, not a word error rate.
+# Words: lower case, punctuation removed, hyphenated tokens split, number words as digits; digit strings compared digit by digit (True);
+# pairs further apart than 3.0 s never matched.
+# src/experiments/exp8_streaming_asr.py --stages align   (recogniser run: cpu, sherpa-onnx 2.0.4)
+
+dataset units (words, digits one by one)   719765
+  matched                                  590745  (82.1 %)
+  substituted                              81023  (11.3 %)
+  missing in the recogniser (deletions)    47997  (6.7 %)
+extra recogniser units (insertions)        37582  (5.2 % of the dataset units)
+disagreement = (sub + del + ins) / dataset 23.1 %   per dialogue: min 0.0, median 18.6, max 163.6
+  of which hesitation sounds (ah, eh, er, hm, hmm, ...): 5648 missing + 6372 extra; without them 22.0 %
+dataset words: 713620 (del 47493, match 585185, sub 80942); recognised words: 704584
+
+recogniser loops (one token of more than 50 frames = 4 s without a word boundary: a spelled name or a dictated number
+repeated one piece per frame; or a restart by the loop guard.  The list is in the json; alignment.json flags every dataset word)
+  dialogues with a loop                    0 of 4700  (0.0 %); the loop is the recogniser's last token of the recording in 0
+  dataset words inside a loop              0 of 713620  (0.0 %): spoken while one lasts, or paired with its token
+  disagreement in the 4700 dialogues without a loop   23.1 %
+
+most frequent substitutions (dataset -> recogniser):  id -> d (811), am -> i'm (797), pm -> m (728), yeah -> ya (529), center -> centre (484), ah -> uh (438), ok -> okay (383), right -> alright (379), the -> a (367), a -> uh (358), traveling -> travelling (322), a -> the (321), um -> mm (284), i -> uh (266), guesthouse -> house (242)
+most frequent deletions (dataset words the recogniser lacks):  um (2688), okay (2662), i (2362), uh (1970), a (1584), the (1315), and (1192), yes (1146), you (1064), it (801), to (770), oh (706), no (694), for (641), is (625)
+most frequent insertions (recogniser words the dataset lacks):  uh (4027), i (1925), um (1850), a (1478), the (1042), p (917), forty (678), e (615), and (530), r (527), you (504), to (502), for (454), s (381), all (380)

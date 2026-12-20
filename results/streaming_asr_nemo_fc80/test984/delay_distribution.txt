@@ -1,0 +1,37 @@
+# exp8 delays: when the words of sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms arrive, set test984 (984 dialogues, 123408 dataset words with an exactly matching recognised word).
+# arrival = end of the frame in which the word has arrived (ARRIVAL = 'confirmed'); 80 ms frames; dataset word times are interpolated inside a segment
+# (exp0), the acoustic turn end is the VAD bound every metric uses.  One row per word: word_delays.csv.
+# src/experiments/exp8_streaming_asr.py --stages delays
+
+ms                                             |      n |   mean |     sd |     5% |    25% | median |    75% |    95%
+arrival - dataset word END, all words          | 123408 |    279 |    415 |   -340 |      0 |    270 |    546 |    947
+  ... last word of a turn                      |  13495 |    -79 |    219 |   -390 |   -190 |    -80 |     40 |    220
+  ... other words                              | 109913 |    323 |    413 |   -323 |     63 |    328 |    580 |    972
+arrival - dataset word BEGIN, all words        | 123408 |    710 |    411 |     79 |    433 |    717 |    960 |   1369
+arrival - recogniser's own word start          | 123408 |    382 |     97 |    320 |    320 |    320 |    400 |    640
+recogniser word start - dataset word begin     | 123408 |    327 |    404 |   -290 |     53 |    338 |    580 |    970
+last word: arrival - acoustic (VAD) turn end   |  13495 |    150 |    218 |   -160 |     38 |    154 |    266 |    454
+
+scored user turns: 17586; last word matched by the recogniser: 13495 (76.7 %)
+  last word arrives before the acoustic turn end: 2568 (14.6 % of the turns)
+  last word arrives before the 240 ms label window opens: 381 (2.2 %)
+  last word arrives before the 320 ms label window opens: 231 (1.3 %)
+  last word arrives before the 480 ms label window opens: 96 (0.5 %)
+  last word arrives before the 640 ms label window opens: 42 (0.2 %)
+
+## WITHOUT LOOPS: the 123408 matched words outside a recogniser loop (csv column loop = 0) and the turns without a word inside one
+ms                                             |      n |   mean |     sd |     5% |    25% | median |    75% |    95%
+arrival - dataset word END, all words          | 123408 |    279 |    415 |   -340 |      0 |    270 |    546 |    947
+  ... last word of a turn                      |  13495 |    -79 |    219 |   -390 |   -190 |    -80 |     40 |    220
+  ... other words                              | 109913 |    323 |    413 |   -323 |     63 |    328 |    580 |    972
+arrival - dataset word BEGIN, all words        | 123408 |    710 |    411 |     79 |    433 |    717 |    960 |   1369
+arrival - recogniser's own word start          | 123408 |    382 |     97 |    320 |    320 |    320 |    400 |    640
+recogniser word start - dataset word begin     | 123408 |    327 |    404 |   -290 |     53 |    338 |    580 |    970
+last word: arrival - acoustic (VAD) turn end   |  13495 |    150 |    218 |   -160 |     38 |    154 |    266 |    454
+
+scored user turns: 17586; last word matched by the recogniser: 13495 (76.7 %)
+  last word arrives before the acoustic turn end: 2568 (14.6 % of the turns)
+  last word arrives before the 240 ms label window opens: 381 (2.2 %)
+  last word arrives before the 320 ms label window opens: 231 (1.3 %)
+  last word arrives before the 480 ms label window opens: 96 (0.5 %)
+  last word arrives before the 640 ms label window opens: 42 (0.2 %)

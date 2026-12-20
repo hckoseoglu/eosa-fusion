@@ -1,0 +1,135 @@
+{
+  "rung": "F2",
+  "seed": 2,
+  "params": 1521411,
+  "select": "hea",
+  "best_epoch": 1,
+  "best_dev": 55.3,
+  "alt_select": "auc",
+  "alt_epoch": 2,
+  "alt_dev": 0.9302,
+  "best_dev_auc": 0.9302,
+  "epochs_run": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1989,
+      "dev_auc": 0.9301,
+      "dev_hea": 55.3,
+      "dev_hea_at": {
+        "25": 67.5,
+        "15": 55.7,
+        "10": 42.7
+      },
+      "minutes": 0.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1751,
+      "dev_auc": 0.9302,
+      "dev_hea": 54.83,
+      "dev_hea_at": {
+        "25": 66.5,
+        "15": 54.8,
+        "10": 43.2
+      },
+      "minutes": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1708,
+      "dev_auc": 0.9296,
+      "dev_hea": 54.87,
+      "dev_hea_at": {
+        "25": 66.2,
+        "15": 54.3,
+        "10": 44.1
+      },
+      "minutes": 1.5
+    }
+  ],
+  "config": {
+    "h_frames": 6,
+    "min_turn_frames": 25,
+    "epochs": 10,
+    "patience": 2,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_frames": 1024,
+    "dialogues_per_step": 8,
+    "K": 25,
+    "width": 256,
+    "layers": 2,
+    "dropout": 0.1,
+    "targets": [
+      25,
+      15,
+      10
+    ],
+    "init_from_f0": null
+  },
+  "scored": "F2_devfit_n200_auc",
+  "epoch": 2,
+  "test": {
+    "dialogues": 984,
+    "turns": 15166,
+    "25": {
+      "thr": 0.03,
+      "MRA_ms": 480.0,
+      "PAR": 65.9,
+      "ERC": 25.3,
+      "HEA": 70.9
+    },
+    "20": {
+      "thr": 0.0667,
+      "MRA_ms": 480.0,
+      "PAR": 60.6,
+      "ERC": 19.5,
+      "HEA": 64.9
+    },
+    "15": {
+      "thr": 0.1167,
+      "MRA_ms": 400.0,
+      "PAR": 54.9,
+      "ERC": 15.1,
+      "HEA": 57.5
+    },
+    "10": {
+      "thr": 0.2167,
+      "MRA_ms": 320.0,
+      "PAR": 46.1,
+      "ERC": 10.2,
+      "HEA": 45.9
+    },
+    "ci": {
+      "25": {
+        "hea": 70.9,
+        "erc": 25.3,
+        "lo": 69.8,
+        "hi": 71.8,
+        "sd": 0.53
+      },
+      "20": {
+        "hea": 64.9,
+        "erc": 19.5,
+        "lo": 63.9,
+        "hi": 66.0,
+        "sd": 0.55
+      },
+      "15": {
+        "hea": 57.5,
+        "erc": 15.1,
+        "lo": 56.4,
+        "hi": 58.5,
+        "sd": 0.54
+      },
+      "10": {
+        "hea": 45.9,
+        "erc": 10.2,
+        "lo": 44.1,
+        "hi": 46.6,
+        "sd": 0.69
+      }
+    }
+  }
+}

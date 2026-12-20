@@ -1,0 +1,64 @@
+# exp8 figure: T-LM d240 on the dataset transcript and on the live recogniser's stream, no retraining (test984: 984 dialogues without a recogniser loop, 15166 user turns).
+# HEA at exactly the ERC target (linear between the two bracketing sweep rows; the tables give the closest row).  The figure draws ERC 15.
+# src/experiments/exp8_streaming_asr.py --stages figure
+
+ ERC  word stream                                          |   240 |   320 |   480 |   640
+  25  dataset words, constant delay (reference)            |  71.3 |  69.7 |  65.7 |  61.8
+  25  dataset words, measured arrival                      |  70.7 |  69.4 |  65.5 |  60.9
+  25  recogniser words, measured arrival                   |  71.0 |  69.3 |  65.5 |  60.8
+  25    last line minus first                              |  -0.4 |  -0.4 |  -0.2 |  -0.9
+  25  recogniser words, T-LM asr_nemo_fc80 (trained on them) |  72.7 |  71.2 |  67.4 |  63.1
+  25    that minus d240 on the recogniser words            |  +1.7 |  +1.9 |  +1.9 |  +2.3
+  25    that minus the first line                          |  +1.4 |  +1.5 |  +1.7 |  +1.4
+  25  timing stream, T-LM timing_nemo_fc80 (trained on it) |  73.4 |  71.7 |  67.9 |  63.5
+  25    that minus d240 on the timing stream               |  +2.7 |  +2.3 |  +2.4 |  +2.6
+  25    that minus the first line                          |  +2.0 |  +2.0 |  +2.1 |  +1.7
+  15  dataset words, constant delay (reference)            |  58.0 |  55.6 |  50.0 |  44.6
+  15  dataset words, measured arrival                      |  57.6 |  55.1 |  49.9 |  44.8
+  15  recogniser words, measured arrival                   |  57.1 |  54.8 |  49.7 |  44.5
+  15    last line minus first                              |  -0.8 |  -0.9 |  -0.3 |  -0.1
+  15  recogniser words, T-LM asr_nemo_fc80 (trained on them) |  62.5 |  59.5 |  52.8 |  46.9
+  15    that minus d240 on the recogniser words            |  +5.4 |  +4.7 |  +3.1 |  +2.4
+  15    that minus the first line                          |  +4.6 |  +3.9 |  +2.8 |  +2.3
+  15  timing stream, T-LM timing_nemo_fc80 (trained on it) |  62.7 |  59.9 |  53.0 |  47.0
+  15    that minus d240 on the timing stream               |  +5.1 |  +4.8 |  +3.1 |  +2.2
+  15    that minus the first line                          |  +4.7 |  +4.3 |  +3.0 |  +2.4
+  10  dataset words, constant delay (reference)            |  46.5 |  44.0 |  38.3 |  33.6
+  10  dataset words, measured arrival                      |  45.4 |  43.9 |  38.0 |  33.8
+  10  recogniser words, measured arrival                   |  45.2 |  43.3 |  37.8 |  33.1
+  10    last line minus first                              |  -1.3 |  -0.7 |  -0.5 |  -0.5
+  10  recogniser words, T-LM asr_nemo_fc80 (trained on them) |  53.0 |  48.9 |  41.0 |  35.1
+  10    that minus d240 on the recogniser words            |  +7.7 |  +5.6 |  +3.3 |  +2.0
+  10    that minus the first line                          |  +6.5 |  +4.9 |  +2.8 |  +1.5
+  10  timing stream, T-LM timing_nemo_fc80 (trained on it) |  52.4 |  48.8 |  41.5 |  35.7
+  10    that minus d240 on the timing stream               |  +7.0 |  +5.0 |  +3.5 |  +1.9
+  10    that minus the first line                          |  +5.9 |  +4.8 |  +3.3 |  +2.1
+
+# The other T-LMs of MODELS, read the same way (not drawn):
+  25  d0  dataset words, constant delay (reference)        |  73.0 |  71.3 |  67.4 |  63.0
+  25  d0  dataset words, measured arrival                  |  71.0 |  69.5 |  64.9 |  60.1
+  25  d0  recogniser words, measured arrival               |  71.1 |  69.4 |  64.8 |  59.8
+  15  d0  dataset words, constant delay (reference)        |  61.1 |  58.0 |  52.7 |  47.1
+  15  d0  dataset words, measured arrival                  |  57.9 |  55.8 |  49.5 |  44.1
+  15  d0  recogniser words, measured arrival               |  58.2 |  55.3 |  49.0 |  43.5
+  10  d0  dataset words, constant delay (reference)        |  50.2 |  46.8 |  40.7 |  34.8
+  10  d0  dataset words, measured arrival                  |  47.2 |  44.4 |  37.8 |  32.7
+  10  d0  recogniser words, measured arrival               |  46.7 |  43.8 |  37.4 |  32.3
+  25  d480  dataset words, constant delay (reference)      |  69.8 |  68.1 |  64.4 |  60.5
+  25  d480  dataset words, measured arrival                |  69.8 |  68.2 |  64.9 |  61.2
+  25  d480  recogniser words, measured arrival             |  69.9 |  68.4 |  64.9 |  61.2
+  15  d480  dataset words, constant delay (reference)      |  55.6 |  52.9 |  48.1 |  43.7
+  15  d480  dataset words, measured arrival                |  54.3 |  52.2 |  48.1 |  44.2
+  15  d480  recogniser words, measured arrival             |  53.9 |  52.0 |  47.8 |  44.1
+  10  d480  dataset words, constant delay (reference)      |  43.9 |  41.4 |  35.8 |  32.5
+  10  d480  dataset words, measured arrival                |  41.5 |  40.1 |  36.2 |  33.0
+  10  d480  recogniser words, measured arrival             |  41.3 |  39.1 |  35.6 |  32.5
+  25  dmix  dataset words, constant delay (reference)      |  69.8 |  68.1 |  63.8 |  60.2
+  25  dmix  dataset words, measured arrival                |  69.6 |  68.2 |  64.3 |  60.3
+  25  dmix  recogniser words, measured arrival             |  69.7 |  68.1 |  64.0 |  59.9
+  15  dmix  dataset words, constant delay (reference)      |  55.2 |  52.6 |  47.7 |  43.4
+  15  dmix  dataset words, measured arrival                |  55.6 |  53.5 |  48.4 |  43.6
+  15  dmix  recogniser words, measured arrival             |  55.6 |  53.4 |  47.9 |  43.3
+  10  dmix  dataset words, constant delay (reference)      |  43.5 |  40.6 |  35.3 |  31.7
+  10  dmix  dataset words, measured arrival                |  44.1 |  41.9 |  36.8 |  32.3
+  10  dmix  recogniser words, measured arrival             |  43.7 |  41.6 |  36.2 |  32.1

@@ -1,0 +1,10 @@
+# Best system per cell, HEA at ERC~15 (depth-sweep configurations included where they exist)
+cell         best system                                        HEA vs best stream   runner-up
+h240_d0      F3s: audio block 3 state into LM block 0          88.3          +12.4   F3s: audio state in LM 87.6
+h320_d0      F3s: audio block 3 state into LM block 0          75.7           +8.7   F3s: audio block 6 state into LM block 6 74.9
+h480_d0      F3s: audio block 3 state into LM block 6          60.2           +8.6   F1 state MLP 58.4
+h640_d0      F3s: audio block 3 state into LM block 6          51.2           +5.2   F3s: audio block 6 state into LM block 6 49.3
+h240_d720    F3s: audio block 3 state into LM block 0          88.8          +12.9   F3s: audio state in LM 86.5
+h320_d720    F3s: audio block 3 state into LM block 0          75.2           +8.2   F3c: codec in LM 73.0
+h480_d720    F3s: audio block 3 state into LM block 6          56.2           +6.8   F2 window transformer 53.5
+h640_d720    F3s: audio block 3 state into LM block 6          47.9           +6.3   F0 logit head 46.0

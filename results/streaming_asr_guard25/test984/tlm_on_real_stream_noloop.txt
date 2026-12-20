@@ -1,0 +1,81 @@
+# exp8: the existing T-LMs on a real streaming recogniser's word stream, NO retraining.  Set test984.
+# 851 dialogues, 12801 user turns >= 1 s scored.
+# ONLY the dialogues in which the recogniser never loops (align: no token longer than LOOP_FRAMES): the stored frame
+# probabilities of stage tlm re-swept on them (float16, so a cell can differ by 0.1 from a table of the model run).
+# Recogniser kyutai/stt-1b-en_fr-candle (text 0.5 s behind the audio; run on cuda, bfloat16); a word arrives at the end of the frame
+# in which it has arrived (ARRIVAL = 'confirmed').  Models: the constant-delay T-LM cells and the mixed-delay model (scored with a 480 ms clock).
+# Rows: which words and which arrival times the model reads.  'measured arrival' = every word at the frame the recogniser
+# delivered it; unless 'real lateness shown', each word still LOOKS as stale as under the model's own constant delay.
+# Cells: HEA at the sweep row closest to the ERC target; '*' = that row is more than 2 points off the target.
+# 'words seen' = mean share of a turn's words delivered before the turn ends.
+# src/experiments/exp8_streaming_asr.py --stages tables
+# Recogniser VARIANT '_guard25': its language model is restarted after more than 25 text pieces in a row (150 restarts).
+# asr_guard25: the T-LM TRAINED on this recogniser's own stream of the train split (src/train/tlm.py --stages train_stream: same recipe,
+# same train / dev dialogues, turns and labels as the cells; every word at its real arrival frame, clock = the recogniser's word start).
+# timing_guard25: the T-LM TRAINED on the DATASET words at this recogniser's arrival times, train split (same stage and recipe; clock = the arrival
+# itself, nothing of the dataset's word times): the control that separates the real word timing from the recogniser's words.
+
+## HEA at ERC ~ 25
+model          word stream                                            |    240 |    320 |    480 |    640 | words seen
+d480           dataset words, constant delay (reference)              |  70.2  |  69.1  |  65.7  |  59.8  |      -
+d480           dataset words, measured arrival                        |  67.0  |  65.9  |  61.5  |  59.4  |      -
+d480           dataset words, measured arrival, real lateness shown   |  68.9  |  67.7  |  64.3  |  57.5  |      -
+d480           recogniser words, measured arrival                     |  67.0  |  66.0  |  61.8  |  57.2  |      -
+
+d720           dataset words, constant delay (reference)              |  67.0  |  65.7  |  61.9  |  59.0  |      -
+d720           dataset words, measured arrival                        |  66.4  |  65.8  |  61.5  |  57.9  |      -
+d720           dataset words, measured arrival, real lateness shown   |  67.1  |  64.8  |  61.8  |  57.2  |      -
+d720           recogniser words, measured arrival                     |  66.1  |  65.4  |  61.3  |  57.6  |      -
+
+dmix           dataset words, constant delay (reference)              |  67.9  |  66.9  |  63.2  |  59.8  |      -
+dmix           dataset words, measured arrival                        |  69.3  |  65.2  |  60.7  |  56.1  |      -
+dmix           dataset words, measured arrival, real lateness shown   |  65.9  |  65.8  |  61.8  |  58.2  |      -
+dmix           recogniser words, measured arrival                     |  66.1  |  65.1  |  61.5  |  57.2  |      -
+
+asr_guard25    recogniser words, measured arrival, clock = its word start |  72.7  |  69.2  |  65.1  |  59.9  |      -
+
+timing_guard25 dataset words, measured arrival                        |  72.0  |  70.0  |  64.0  |  60.3  |      -
+
+
+## HEA at ERC ~ 15
+model          word stream                                            |    240 |    320 |    480 |    640 | words seen
+d480           dataset words, constant delay (reference)              |  56.7  |  53.1  |  47.8  |  43.2  |      -
+d480           dataset words, measured arrival                        |  55.7  |  51.4  |  47.4  |  42.9  |      -
+d480           dataset words, measured arrival, real lateness shown   |  55.4  |  50.1  |  45.4  |  41.8  |      -
+d480           recogniser words, measured arrival                     |  51.3  |  51.5  |  47.3  |  40.3  |      -
+
+d720           dataset words, constant delay (reference)              |  54.5  |  50.8  |  45.3  |  43.0  |      -
+d720           dataset words, measured arrival                        |  49.5  |  50.5  |  45.4  |  41.0  |      -
+d720           dataset words, measured arrival, real lateness shown   |  52.1  |  46.7  |  44.0  |  40.2  |      -
+d720           recogniser words, measured arrival                     |  49.2  |  50.4  |  45.3  |  42.1  |      -
+
+dmix           dataset words, constant delay (reference)              |  55.5  |  52.0  |  46.9  |  41.2  |      -
+dmix           dataset words, measured arrival                        |  52.8  |  48.6  |  45.7  |  41.2  |      -
+dmix           dataset words, measured arrival, real lateness shown   |  51.8  |  48.8  |  43.6  |  40.3  |      -
+dmix           recogniser words, measured arrival                     |  53.2  |  49.3  |  43.6  |  39.8  |      -
+
+asr_guard25    recogniser words, measured arrival, clock = its word start |  61.0  |  57.2  |  49.1  |  44.6  |      -
+
+timing_guard25 dataset words, measured arrival                        |  60.9  |  55.6  |  51.4  |  45.1  |      -
+
+
+## HEA at ERC ~ 10
+model          word stream                                            |    240 |    320 |    480 |    640 | words seen
+d480           dataset words, constant delay (reference)              |  44.8  |  40.5  |  36.1  |  31.8  |      -
+d480           dataset words, measured arrival                        |  43.7  |  41.6  |  35.8  |  31.5  |      -
+d480           dataset words, measured arrival, real lateness shown   |  44.0  |  41.4  |  34.0  |  30.2  |      -
+d480           recogniser words, measured arrival                     |  44.1  |  38.6  |  35.7  |  31.2  |      -
+
+d720           dataset words, constant delay (reference)              |  41.2  |  37.3  |  35.4  |  31.4  |      -
+d720           dataset words, measured arrival                        |  41.4  |  37.9  |  34.0  |  31.7  |      -
+d720           dataset words, measured arrival, real lateness shown   |  41.1  |  38.6  |  33.1  |  31.2  |      -
+d720           recogniser words, measured arrival                     |  37.6  |  38.2  |  34.2  |  31.7  |      -
+
+dmix           dataset words, constant delay (reference)              |  41.1  |  37.9  |  34.3  |  30.6  |      -
+dmix           dataset words, measured arrival                        |  43.2  |  37.9  |  35.1  |  30.9  |      -
+dmix           dataset words, measured arrival, real lateness shown   |  42.1  |  37.4  |  32.8  |  29.2  |      -
+dmix           recogniser words, measured arrival                     |  40.0  |  38.8  |  33.7  |  29.8  |      -
+
+asr_guard25    recogniser words, measured arrival, clock = its word start |  50.4  |  45.9  |  38.9  |  33.5  |      -
+
+timing_guard25 dataset words, measured arrival                        |  50.7  |  44.8  |  38.4  |  34.1  |      -

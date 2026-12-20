@@ -1,0 +1,45 @@
+# Audio EPA models trained here (train/audio, SpokenWOZ train split, the paper's recipe, cached Mimi codes) vs the released
+# h = 960 checkpoint (SpokenWOZ + Switchboard) scored at every horizon (exp4).  Full test set, turns >= 1 s.  Cell = HEA at the
+# matched-ERC row, '*' = |ERC - target| > 2.  fcall = one model, one head per horizon; fc960 = single-head control.
+# src/train/audio.py --stages tables
+
+## HEA, ERC ~ 25
+  h (ms) | released h960 ckpt |        fcall
+     240 |              69.6  |        84.0 
+     320 |              68.8  |        76.1 
+     480 |              63.8  |        64.7 
+     640 |              58.4  |        56.8 
+     960 |              47.3  |        47.3 
+    1280 |              39.7  |        40.2 
+    1600 |              34.5  |        33.4 
+    1920 |              31.6  |        29.0 
+    2240 |              29.2  |        27.5 
+    2560 |              28.0  |        27.8 
+
+## HEA, ERC ~ 20
+  h (ms) | released h960 ckpt |        fcall
+     240 |              65.7  |        80.4 
+     320 |              63.9  |        71.4 
+     480 |              56.7  |        57.5 
+     640 |              49.9  |        49.3 
+     960 |              38.3  |        38.2 
+    1280 |              31.7  |        32.5 
+    1600 |              27.3  |        27.2 
+    1920 |              24.4  |        25.1*
+    2240 |              22.1  |        24.2 
+    2560 |              20.6  |        22.5 
+
+## HEA, ERC ~ 10
+  h (ms) | released h960 ckpt |        fcall
+     240 |              53.2  |        69.7 
+     320 |              48.2  |        60.2 
+     480 |              37.2  |        36.5 
+     640 |              28.5  |        26.7 
+     960 |              18.6  |        18.9 
+    1280 |              13.3  |        14.5 
+    1600 |              11.1  |        13.7 
+    1920 |               9.5  |         7.7 
+    2240 |               8.2  |         8.0 
+    2560 |               7.5  |        12.7 
+
+# 984 dialogues / 15166 turns per cell (eval set test1000).

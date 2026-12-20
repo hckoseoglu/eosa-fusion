@@ -1,0 +1,172 @@
+{
+  "set": "test984",
+  "dialogues": 984,
+  "recogniser": {
+    "repo": "kyutai/stt-1b-en_fr-candle",
+    "delay_s": 0.5,
+    "frame_rate": 12.5,
+    "flush_frames": 13,
+    "channel": 0,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "torch": "2.4.1+cu121",
+    "moshi": "0.2.13",
+    "dialogues": 984,
+    "words": 136222,
+    "reset_frames": "output/asr/kyutai_stt1b_turnreset/test984/reset_frames.json",
+    "loop_guard": null,
+    "restarts": {
+      "turn": 17104,
+      "guard": 0
+    }
+  },
+  "gate_s": 3.0,
+  "split_digits": true,
+  "units": {
+    "reference": 151993,
+    "match": 113329,
+    "substitution": 20680,
+    "deletion": 17984,
+    "insertion": 8122
+  },
+  "disagreement_pct": 30.78,
+  "disagreement_without_hesitations_pct": 29.35,
+  "hesitations": {
+    "in_dataset": 3957,
+    "missing": 3325,
+    "extra": 14
+  },
+  "per_dialogue_pct": {
+    "min": 1.2,
+    "median": 26.0,
+    "max": 138.5
+  },
+  "dataset_words": {
+    "match": 112194,
+    "sub": 20653,
+    "del": 17828
+  },
+  "recognised_words": 139272,
+  "loops": {
+    "loop_frames": 50,
+    "dialogues": 14,
+    "to_the_end": 0,
+    "dataset_words_inside": 117,
+    "dataset_words": 150675,
+    "disagreement_without_loop_dialogues_pct": 30.42,
+    "list": [
+      {
+        "dialogue": "MUL0886",
+        "start_ms": 113500,
+        "events": 1,
+        "frames": 164,
+        "to_the_end": false,
+        "words_inside": 15
+      },
+      {
+        "dialogue": "MUL1115",
+        "start_ms": 130140,
+        "events": 1,
+        "frames": 61,
+        "to_the_end": false,
+        "words_inside": 5
+      },
+      {
+        "dialogue": "MUL1297",
+        "start_ms": 93980,
+        "events": 1,
+        "frames": 99,
+        "to_the_end": false,
+        "words_inside": 12
+      },
+      {
+        "dialogue": "MUL1489",
+        "start_ms": 144620,
+        "events": 1,
+        "frames": 135,
+        "to_the_end": false,
+        "words_inside": 7
+      },
+      {
+        "dialogue": "MUL1565",
+        "start_ms": 141180,
+        "events": 1,
+        "frames": 63,
+        "to_the_end": false,
+        "words_inside": 9
+      },
+      {
+        "dialogue": "MUL2434",
+        "start_ms": 61580,
+        "events": 1,
+        "frames": 114,
+        "to_the_end": false,
+        "words_inside": 13
+      },
+      {
+        "dialogue": "MUL2817",
+        "start_ms": 82140,
+        "events": 1,
+        "frames": 150,
+        "to_the_end": false,
+        "words_inside": 6
+      },
+      {
+        "dialogue": "MUL3016",
+        "start_ms": 44140,
+        "events": 1,
+        "frames": 79,
+        "to_the_end": false,
+        "words_inside": 9
+      },
+      {
+        "dialogue": "MUL3408",
+        "start_ms": 78140,
+        "events": 1,
+        "frames": 76,
+        "to_the_end": false,
+        "words_inside": 11
+      },
+      {
+        "dialogue": "MUL3409",
+        "start_ms": 105980,
+        "events": 1,
+        "frames": 55,
+        "to_the_end": false,
+        "words_inside": 5
+      },
+      {
+        "dialogue": "MUL3438",
+        "start_ms": 161500,
+        "events": 1,
+        "frames": 55,
+        "to_the_end": false,
+        "words_inside": 6
+      },
+      {
+        "dialogue": "MUL3510",
+        "start_ms": 285660,
+        "events": 1,
+        "frames": 59,
+        "to_the_end": false,
+        "words_inside": 7
+      },
+      {
+        "dialogue": "MUL3595",
+        "start_ms": 50140,
+        "events": 1,
+        "frames": 63,
+        "to_the_end": false,
+        "words_inside": 6
+      },
+      {
+        "dialogue": "SNG1502",
+        "start_ms": 50220,
+        "events": 1,
+        "frames": 55,
+        "to_the_end": false,
+        "words_inside": 6
+      }
+    ]
+  }
+}

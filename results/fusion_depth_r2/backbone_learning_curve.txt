@@ -1,0 +1,50 @@
+# Backbone learning curves: HEA at the matched ERC target (the nearest sweep row; '*' = its ERC is off by > 2) against the number of
+# training dialogues.  T-LM: one model per (h, d) and size, from the tables in BACKBONE_TLM_DIRS.  Audio: one multi-horizon model per
+# size (BACKBONE_AUDIO_TAGS; 1,600 = mean of the two fold models), head of h.  One training seed per point: differences of 1-2 points
+# are within training noise (round 1 vs the clean round moved the T-LM by 0-3 points).  Test set = the 1,000-dialogue tables.
+
+## HEA at ERC~25
+backbone     cell           800    1600    3200    4200
+T-LM         h240_d0       71.1    71.7    73.1    73.3
+T-LM         h240_d720     67.1    64.4    68.6    69.3
+T-LM         h320_d0       66.3    70.3    71.6    71.2
+T-LM         h320_d720     61.2    62.5    65.3    65.2
+T-LM         h480_d0       63.1    66.1    66.1    68.4
+T-LM         h480_d720     59.8    62.1    61.8    61.4
+T-LM         h640_d0       59.5    59.6    62.5    62.2
+T-LM         h640_d720     57.0    57.1    58.4    58.5
+audio        h240             -    84.3    84.0    82.4
+audio        h320             -    76.5    76.1    75.7
+audio        h480             -    63.0    64.7    64.8
+audio        h640             -    55.2    56.8    57.2
+
+## HEA at ERC~15
+backbone     cell           800    1600    3200    4200
+T-LM         h240_d0       54.2    57.7    61.2    62.7
+T-LM         h240_d720     45.9    51.6    52.7    54.0
+T-LM         h320_d0       51.4    54.0    57.9    58.3
+T-LM         h320_d720     44.0    47.7    49.6    50.3
+T-LM         h480_d0       46.0    49.2    51.5    52.2
+T-LM         h480_d720     38.9    43.4    44.6    47.4
+T-LM         h640_d0       39.3    43.2    45.8    46.8
+T-LM         h640_d720     37.1    39.9    41.4    42.4
+audio        h240             -    75.0    75.9    73.8
+audio        h320             -    64.3    67.0    66.6
+audio        h480             -    46.8    49.4    50.2
+audio        h640             -    36.8    39.8    39.1
+
+## HEA at ERC~10
+backbone     cell           800    1600    3200    4200
+T-LM         h240_d0       41.0    46.5    50.5    49.8
+T-LM         h240_d720     33.3    39.2    39.3    40.8
+T-LM         h320_d0       37.5    41.9    46.2    47.6
+T-LM         h320_d720     33.9    34.4    39.3    40.0
+T-LM         h480_d0       35.1    36.9    40.4    41.6
+T-LM         h480_d720     28.2    30.5    34.8    35.0
+T-LM         h640_d0       29.9    33.0    34.6    35.7
+T-LM         h640_d720     25.3    29.3    31.2    30.8
+audio        h240             -    67.0    69.7    68.5
+audio        h320             -    55.2    60.2    57.9
+audio        h480             -    34.8    36.5    39.2
+audio        h640             -    25.2    26.7    28.4
+

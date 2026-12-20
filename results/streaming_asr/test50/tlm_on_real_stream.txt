@@ -1,0 +1,62 @@
+# exp8: the existing T-LMs on a real streaming recogniser's word stream, NO retraining.  Set test50.
+# 50 dialogues, 938 user turns >= 1 s scored.
+# Recogniser kyutai/stt-1b-en_fr-candle (text 0.5 s behind the audio; run on cuda, bfloat16); a word arrives at the end of the frame
+# in which it has arrived (ARRIVAL = 'confirmed').  Models: the constant-delay T-LM cells and the mixed-delay model (scored with a 480 ms clock).
+# Rows: which words and which arrival times the model reads.  'measured arrival' = every word at the frame the recogniser
+# delivered it; unless 'real lateness shown', each word still LOOKS as stale as under the model's own constant delay.
+# Cells: HEA at the sweep row closest to the ERC target; '*' = that row is more than 2 points off the target.
+# 'words seen' = mean share of a turn's words delivered before the turn ends.
+# src/experiments/exp8_streaming_asr.py --stages tables
+
+## HEA at ERC ~ 25
+model  word stream                                            |    240 |    320 |    480 |    640 | words seen
+d480   dataset words, constant delay (reference)              |  74.7  |  73.6  |  68.4  |  62.0  |  64.7 %
+d480   dataset words, measured arrival                        |  69.8  |  69.6  |  64.9  |  58.8  |  63.5 %
+d480   dataset words, measured arrival, real lateness shown   |  70.3  |  69.7  |  66.4  |  57.8  |  63.5 %
+d480   recogniser words, measured arrival                     |  69.8  |  69.7  |  64.8  |  59.4  |  63.4 %
+
+d720   dataset words, constant delay (reference)              |  69.0  |  65.8  |  62.8  |  61.2  |  58.8 %
+d720   dataset words, measured arrival                        |  66.5  |  66.0  |  63.6  |  60.4  |  63.5 %
+d720   dataset words, measured arrival, real lateness shown   |  67.3  |  66.7  |  63.1  |  56.8  |  63.5 %
+d720   recogniser words, measured arrival                     |  68.2  |  66.7  |  60.2  |  58.4  |  63.4 %
+
+dmix   dataset words, constant delay (reference)              |  71.2  |  67.7  |  66.6  |  58.0  |  64.7 %
+dmix   dataset words, measured arrival                        |  72.0  |  64.9  |  62.0  |  57.5  |  63.5 %
+dmix   dataset words, measured arrival, real lateness shown   |  67.6  |  66.2  |  63.4  |  59.5  |  63.5 %
+dmix   recogniser words, measured arrival                     |  68.9  |  66.4  |  59.8  |  56.6  |  63.4 %
+
+
+## HEA at ERC ~ 15
+model  word stream                                            |    240 |    320 |    480 |    640 | words seen
+d480   dataset words, constant delay (reference)              |  60.0  |  56.7  |  49.9  |  43.1  |  64.7 %
+d480   dataset words, measured arrival                        |  54.1  |  54.5  |  49.5  |  42.5  |  63.5 %
+d480   dataset words, measured arrival, real lateness shown   |  58.6  |  51.8  |  46.3  |  42.4  |  63.5 %
+d480   recogniser words, measured arrival                     |  56.0  |  54.1  |  48.4  |  43.2  |  63.4 %
+
+d720   dataset words, constant delay (reference)              |  49.9  |  50.7  |  45.7  |  43.6  |  58.8 %
+d720   dataset words, measured arrival                        |  48.3  |  52.5  |  46.2  |  43.1  |  63.5 %
+d720   dataset words, measured arrival, real lateness shown   |  52.8  |  47.1  |  43.4  |  42.1  |  63.5 %
+d720   recogniser words, measured arrival                     |  51.6  |  50.3  |  48.3  |  41.6  |  63.4 %
+
+dmix   dataset words, constant delay (reference)              |  51.4  |  49.3  |  45.9  |  42.6  |  64.7 %
+dmix   dataset words, measured arrival                        |  53.8  |  50.5  |  47.0  |  39.7  |  63.5 %
+dmix   dataset words, measured arrival, real lateness shown   |  50.7  |  48.4  |  47.4  |  40.1  |  63.5 %
+dmix   recogniser words, measured arrival                     |  51.0  |  52.9  |  45.8  |  42.6  |  63.4 %
+
+
+## HEA at ERC ~ 10
+model  word stream                                            |    240 |    320 |    480 |    640 | words seen
+d480   dataset words, constant delay (reference)              |  45.9  |  43.4  |  38.7  |  32.4  |  64.7 %
+d480   dataset words, measured arrival                        |  42.8  |  41.3  |  37.7  |  32.9  |  63.5 %
+d480   dataset words, measured arrival, real lateness shown   |  42.5  |  40.4  |  34.4  |  31.4  |  63.5 %
+d480   recogniser words, measured arrival                     |  46.9  |  44.7  |  36.5  |  32.2  |  63.4 %
+
+d720   dataset words, constant delay (reference)              |  40.3  |  38.5  |  33.3  |  30.9  |  58.8 %
+d720   dataset words, measured arrival                        |  39.8  |  40.4  |  33.2  |  31.1  |  63.5 %
+d720   dataset words, measured arrival, real lateness shown   |  39.2  |  36.9  |  32.6  |  32.0  |  63.5 %
+d720   recogniser words, measured arrival                     |  43.0  |  38.1  |  32.9  |  31.8  |  63.4 %
+
+dmix   dataset words, constant delay (reference)              |  40.7  |  35.6  |  34.3  |  31.4  |  64.7 %
+dmix   dataset words, measured arrival                        |  40.8  |  39.6  |  34.0  |  29.7  |  63.5 %
+dmix   dataset words, measured arrival, real lateness shown   |  38.4  |  38.9  |  32.7  |  29.3  |  63.5 %
+dmix   recogniser words, measured arrival                     |  39.6  |  40.7  |  34.2  |  30.3  |  63.4 %

@@ -1,0 +1,104 @@
+# T-LM input stream for one user turn, from src.tlm.data.build_turn_events (src/experiments/exp2_tlm.py --stages example)
+# words (ASR EndTime): i 240, would 400, like 560, to 640, book 880, a 960, table 1280, for 1760, two 1920, tonight 2400; VAD turn = frames 0..29 (0 - 2400 ms)
+# A word arrives in the first frame whose end >= EndTime + delay and carries bucket(frame end - EndTime) = its lateness;
+# a frame without a word emits <tick> carrying bucket(frame end - EndTime of the newest received word).
+# Label y = 1 in the last 12 frames of the turn (h = 960 ms).  Bucket = floor(staleness / 80 ms), capped at 40.
+
+## ASR delay 0 ms: 10 of 10 words arrive before the turn ends
+frame  end ms    token   bucket  y
+    0      80   <tick>     none  0
+    1     160   <tick>     none  0
+    2     240        i      0ms  0
+    3     320   <tick>     80ms  0
+    4     400    would      0ms  0
+    5     480   <tick>     80ms  0
+    6     560     like      0ms  0
+    7     640       to      0ms  0
+    8     720   <tick>     80ms  0
+    9     800   <tick>    160ms  0
+   10     880     book      0ms  0
+   11     960        a      0ms  0
+   12    1040   <tick>     80ms  0
+   13    1120   <tick>    160ms  0
+   14    1200   <tick>    240ms  0
+   15    1280    table      0ms  0
+   16    1360   <tick>     80ms  0
+   17    1440   <tick>    160ms  0
+   18    1520   <tick>    240ms  1
+   19    1600   <tick>    320ms  1
+   20    1680   <tick>    400ms  1
+   21    1760      for      0ms  1
+   22    1840   <tick>     80ms  1
+   23    1920      two      0ms  1
+   24    2000   <tick>     80ms  1
+   25    2080   <tick>    160ms  1
+   26    2160   <tick>    240ms  1
+   27    2240   <tick>    320ms  1
+   28    2320   <tick>    400ms  1
+   29    2400  tonight      0ms  1
+
+## ASR delay 240 ms: 9 of 10 words arrive before the turn ends
+frame  end ms    token   bucket  y
+    0      80   <tick>     none  0
+    1     160   <tick>     none  0
+    2     240   <tick>     none  0
+    3     320   <tick>     none  0
+    4     400   <tick>     none  0
+    5     480        i    240ms  0
+    6     560   <tick>    320ms  0
+    7     640    would    240ms  0
+    8     720   <tick>    320ms  0
+    9     800     like    240ms  0
+   10     880       to    240ms  0
+   11     960   <tick>    320ms  0
+   12    1040   <tick>    400ms  0
+   13    1120     book    240ms  0
+   14    1200        a    240ms  0
+   15    1280   <tick>    320ms  0
+   16    1360   <tick>    400ms  0
+   17    1440   <tick>    480ms  0
+   18    1520    table    240ms  1
+   19    1600   <tick>    320ms  1
+   20    1680   <tick>    400ms  1
+   21    1760   <tick>    480ms  1
+   22    1840   <tick>    560ms  1
+   23    1920   <tick>    640ms  1
+   24    2000      for    240ms  1
+   25    2080   <tick>    320ms  1
+   26    2160      two    240ms  1
+   27    2240   <tick>    320ms  1
+   28    2320   <tick>    400ms  1
+   29    2400   <tick>    480ms  1
+
+## ASR delay 960 ms: 7 of 10 words arrive before the turn ends
+frame  end ms    token   bucket  y
+    0      80   <tick>     none  0
+    1     160   <tick>     none  0
+    2     240   <tick>     none  0
+    3     320   <tick>     none  0
+    4     400   <tick>     none  0
+    5     480   <tick>     none  0
+    6     560   <tick>     none  0
+    7     640   <tick>     none  0
+    8     720   <tick>     none  0
+    9     800   <tick>     none  0
+   10     880   <tick>     none  0
+   11     960   <tick>     none  0
+   12    1040   <tick>     none  0
+   13    1120   <tick>     none  0
+   14    1200        i    960ms  0
+   15    1280   <tick>   1040ms  0
+   16    1360    would    960ms  0
+   17    1440   <tick>   1040ms  0
+   18    1520     like    960ms  1
+   19    1600       to    960ms  1
+   20    1680   <tick>   1040ms  1
+   21    1760   <tick>   1120ms  1
+   22    1840     book    960ms  1
+   23    1920        a    960ms  1
+   24    2000   <tick>   1040ms  1
+   25    2080   <tick>   1120ms  1
+   26    2160   <tick>   1200ms  1
+   27    2240    table    960ms  1
+   28    2320   <tick>   1040ms  1
+   29    2400   <tick>   1120ms  1

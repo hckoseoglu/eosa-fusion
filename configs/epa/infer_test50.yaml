@@ -1,0 +1,38 @@
+# Audio EPA (h = 960 ms checkpoint) inference on the 50 pinned test dialogues (results/selected_50_dialogues.txt), with the per-dialogue dump used by every later step
+# (per-frame probabilities + aligned labels + pre-head latent, output/audio_dump/test50/<dialogue>.pt).
+#   python scripts/setup_epa_checkpoint.py --name epa_h960_test50 --data_config configs/epa/data_test50.yaml
+#   python run.py --config configs/epa/infer_test50.yaml --infer epa_h960_test50 [--device cuda]
+# Metric sweep (40 thresholds 0.05-0.7, 1-frame collar, turns >= 1 s) is the one every table in results/ uses.
+data:
+  modes:
+  - test
+  datasets:
+    spokenwoz:
+      raw_path: data/SpokenWOZ/
+      sr: 8000
+      channels:
+        separate: true
+        preserve: all
+        save_path: '{dump_path}/spokenwoz_separate_channels/{fname}'
+infer_params:
+  device: cpu
+  batch_size: 1
+  root_path: .
+  checkpoint_folder: data/ckpt
+  infer_single_sample: false
+  score_turns:
+  - user
+  threshold_range:
+  - 0.05
+  - 0.7
+  - 40
+  infer_accuracy_collar_frames: 1
+  reset_resample: false
+  num_infer_pred_imgs: 0
+  infer_checkpoint_name: best_val_acc.pt
+  min_turn_length: 1
+  dump_dir: output/audio_dump/test50
+wandb:
+  run_name: epa_h960_test50
+  wandb_project: epa
+  use_wandb: false

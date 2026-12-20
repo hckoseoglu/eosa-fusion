@@ -1,0 +1,24 @@
+# exp8 align: sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms against the dataset transcript, user channel, set test50 (50 dialogues).
+# The dataset transcript is itself an OFFLINE recogniser's output, so this is a disagreement rate, not a word error rate.
+# Words: lower case, punctuation removed, hyphenated tokens split, number words as digits; digit strings compared digit by digit (True);
+# pairs further apart than 3.0 s never matched.
+# src/experiments/exp8_streaming_asr.py --stages align   (recogniser run: cpu, sherpa-onnx 2.0.4)
+
+dataset units (words, digits one by one)   10822
+  matched                                  8230  (76.0 %)
+  substituted                              1677  (15.5 %)
+  missing in the recogniser (deletions)    915  (8.5 %)
+extra recogniser units (insertions)        978  (9.0 % of the dataset units)
+disagreement = (sub + del + ins) / dataset 33.0 %   per dialogue: min 10.5, median 19.7, max 140.6
+  of which hesitation sounds (ah, eh, er, hm, hmm, ...): 80 missing + 201 extra; without them 31.8 %
+dataset words: 10726 (del 906, match 8149, sub 1671); recognised words: 10812
+
+recogniser loops (one token of more than 50 frames = 4 s without a word boundary: a spelled name or a dictated number
+repeated one piece per frame; or a restart by the loop guard.  The list is in the json; alignment.json flags every dataset word)
+  dialogues with a loop                    0 of 50  (0.0 %); the loop is the recogniser's last token of the recording in 0
+  dataset words inside a loop              0 of 10726  (0.0 %): spoken while one lasts, or paired with its token
+  disagreement in the 50 dialogues without a loop   33.0 %
+
+most frequent substitutions (dataset -> recogniser):  yeah -> ya (30), um -> mm (24), hmm -> mm (13), am -> i'm (9), it's -> is (8), i -> uh (8), a -> uh (8), yeah -> yes (8), pm -> m (7), center -> centre (7), would -> will (6), oh -> uh (6), wifi -> fi (5), guesthouse -> house (5), ah -> uh (5)
+most frequent deletions (dataset words the recogniser lacks):  i (41), um (41), a (40), the (37), okay (32), and (19), you (18), uh (17), in (16), for (15), please (14), yes (13), it (13), mm (13), to (12)
+most frequent insertions (recogniser words the dataset lacks):  um (90), uh (81), a (31), i (31), the (29), mm (21), to (19), and (18), i'm (14), in (12), of (12), for (11), you (11), p (11), is (10)

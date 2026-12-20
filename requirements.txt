@@ -1,0 +1,32 @@
+# Inference only (infer.py)
+# torch / torchaudio / torchcodec must be ABI-compatible as a set.
+# torchaudio 2.9+ loads audio only via torchcodec; torchcodec 0.9.1 matches
+# torch 2.9.1 and supports FFmpeg 8. Keep these three pinned together.
+torch==2.9.1
+torchaudio==2.9.1
+torchcodec==0.9.1
+moshi
+# On Python 3.14 run `pip install -U 'numpy>=2.3.1'` AFTER this file: numpy < 2.3.1 there computes `a - x` in place for
+# function-local arrays above 256 KiB (temporary-elision bug; src/common/envcheck.py refuses to import under it). It cannot
+# be pinned here because moshi 0.2.13 declares numpy < 2.3 (it runs fine with 2.5.4).
+numpy
+matplotlib
+PyYAML
+huggingface_hub
+tqdm
+
+# Training (run.py)
+librosa
+scikit-learn
+tqdm
+easydict
+coloredlogs
+
+# Optional: W&B logging (set use_wandb: true in config to enable)
+# wandb
+
+# Required only for NeMo-based configs (configs/forecasting/nemo/)
+# nemo_toolkit[asr]
+
+# exp8, second recogniser (ENGINE = nemo_fc*: NVIDIA's streaming FastConformer through the sherpa-onnx runtime; no torch dependency)
+sherpa-onnx==2.0.4

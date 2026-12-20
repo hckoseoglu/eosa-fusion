@@ -1,0 +1,25 @@
+# exp8 align: kyutai/stt-1b-en_fr-candle against the dataset transcript, user channel, set test984 (984 dialogues).
+# The dataset transcript is itself an OFFLINE recogniser's output, so this is a disagreement rate, not a word error rate.
+# Words: lower case, punctuation removed, hyphenated tokens split, number words as digits; digit strings compared digit by digit (True);
+# pairs further apart than 3.0 s never matched.
+# src/experiments/exp8_streaming_asr.py --stages align   (recogniser run: device cuda, bfloat16, torch 2.4.1+cu121, moshi 0.2.13)
+# Recogniser VARIANT '_guard25': its language model is restarted after more than 25 text pieces in a row (150 restarts).
+
+dataset units (words, digits one by one)   151993
+  matched                                  120025  (79.0 %)
+  substituted                              17421  (11.5 %)
+  missing in the recogniser (deletions)    14547  (9.6 %)
+extra recogniser units (insertions)        9727  (6.4 % of the dataset units)
+disagreement = (sub + del + ins) / dataset 27.4 %   per dialogue: min 1.2, median 22.3, max 325.3
+  of which hesitation sounds (ah, eh, er, hm, hmm, ...): 3425 missing + 10 extra; without them 25.8 %
+dataset words: 150675 (del 14414, match 118859, sub 17402); recognised words: 142234
+
+recogniser loops (one token of more than 50 frames = 4 s without a word boundary: a spelled name or a dictated number
+repeated one piece per frame; or a restart by the loop guard.  The list is in the json; alignment.json flags every dataset word)
+  dialogues with a loop                    133 of 984  (13.5 %); the loop is the recogniser's last token of the recording in 0
+  dataset words inside a loop              183 of 150675  (0.1 %): spoken while one lasts, or paired with its token
+  disagreement in the 851 dialogues without a loop   26.9 %
+
+most frequent substitutions (dataset -> recogniser):  alright -> right (266), am -> i'm (165), code -> postcode (141), is -> it's (103), the -> a (94), m -> p.m (85), ok -> okay (76), a -> the (73), wifi -> fi (66), i -> i'd (60), guesthouse -> house (48), yeah -> yes (48), m -> a.m (43), will -> would (42), would -> i'd (41)
+most frequent deletions (dataset words the recogniser lacks):  um (1587), uh (1334), i (604), a (463), the (393), and (378), for (213), to (204), mm (177), 3 (168), 2 (167), 0 (163), 8 (158), 5 (157), 1 (157)
+most frequent insertions (recogniser words the dataset lacks):  a (437), all (341), i (324), no (300), the (236), e (224), r (149), to (143), you (142), for (128), and (123), in (108), it (107), l (107), i'm (107)

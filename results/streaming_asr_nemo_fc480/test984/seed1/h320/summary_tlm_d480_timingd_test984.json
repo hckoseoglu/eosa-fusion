@@ -1,0 +1,13 @@
+{
+  "ckpt": "output/tlm_s1/h320/d480/best",
+  "delay_ms": 480,
+  "dialogues": 984,
+  "turns_scored": 15166,
+  "decisions": 775527,
+  "pos_frac": 0.09982631355524063,
+  "frame_auc": 0.6606090122713476,
+  "skipped": [],
+  "words_delivered_frac": 0.6774318041273316,
+  "stream": "output/asr/nemo_fc480/test984/stream_timing.json",
+  "stream_clock": "delay"
+}

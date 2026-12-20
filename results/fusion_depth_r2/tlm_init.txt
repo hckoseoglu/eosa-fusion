@@ -1,0 +1,62 @@
+# F3 warm-started from the cell's T-LM (tlm_init stage, src.tlm.train --init) against the same configuration trained from plain GPT-2;
+# *_lpft = the lpft stage: a projection-only probe of 1020 steps at 0.0001 first, then everything at 3e-05 (Kumar et al. 2022).
+# Long recipe ({'epochs': 15, 'eval_every': 500, 'patience': 4, 'lr_schedule': 'constant'}), test = the 984 test dialogues; HEA at the matched ERC target: mean over seeds (sd) [95 % bootstrap CI over
+# dialogues, seed 0].  'selected' = the dev-HEA-selected step (0 = the T-LM itself, never improved on); 'trained' = steps until the stop.
+# Caveat: the T-LM saw the fine-tune's 3,200 training dialogues, so its text side is in-sample there during the fine-tune.
+
+## h = 240 ms, ASR delay = 0 ms
+tlm                        | ERC~25:  73.2 (0.0) [72.2,74.2] n=1 | ERC~15:  61.3 (0.0) [60.2,62.3] n=1 | ERC~10:  50.6 (0.0) [47.7,51.5] n=1
+                             the cell's T-LM (the warm start's step 0)
+F3s_L6_A3_e15              | ERC~25:  91.3 (0.9) [91.2,92.3] n=3 | ERC~15:  84.9 (0.7) [83.2,86.4] n=3 | ERC~10:  77.8 (0.7) [77.0,78.7] n=3 | selected    500, trained   2500 steps, stop: early_stop
+                             F3s_L6_A3 from plain GPT-2
+F3s_L6_A3_tlminit_e15      | ERC~25:  87.1 (0.8) [86.9,88.1] n=3 | ERC~15:  82.5 (0.6) [81.9,83.5] n=3 | ERC~10:  77.5 (0.7) [76.2,78.8] n=3 | selected   2333, trained   4333 steps, stop: early_stop
+                             F3s_L6_A3 from the T-LM
+F3c_e15                    | ERC~25:  92.3 (0.4) [91.6,92.7] n=3 | ERC~15:  87.1 (0.6) [86.2,87.6] n=3 | ERC~10:  81.9 (0.8) [81.3,82.8] n=3 | selected   1833, trained   3833 steps, stop: early_stop
+                             F3c from plain GPT-2
+F3c_tlminit_e15            | ERC~25:  89.7 (1.4) [90.9,92.0] n=3 | ERC~15:  84.9 (1.5) [86.3,87.7] n=3 | ERC~10:  80.2 (1.4) [81.4,83.0] n=3 | selected   2333, trained   4333 steps, stop: early_stop
+                             F3c from the T-LM
+F3c_lpft_e15               | ERC~25:  87.6 (2.1) [84.9,86.3] n=3 | ERC~15:  83.5 (1.7) [80.8,82.5] n=3 | ERC~10:  78.6 (0.3) [77.4,79.2] n=3 | selected   1667, trained   3667 steps, stop: early_stop
+                             F3c from the T-LM, projection probe first (lpft)
+
+## h = 320 ms, ASR delay = 0 ms
+tlm                        | ERC~25:  71.7 (0.0) [69.4,72.3] n=1 | ERC~15:  58.0 (0.0) [55.3,58.8] n=1 | ERC~10:  46.3 (0.0) [43.3,46.9] n=1
+                             the cell's T-LM (the warm start's step 0)
+F3s_L6_A3_e15              | ERC~25:  83.2 (1.8) [80.0,81.6] n=3 | ERC~15:  75.8 (1.1) [73.4,75.1] n=3 | ERC~10:  68.8 (1.0) [66.5,68.5] n=3 | selected   3833, trained   5833 steps, stop: early_stop
+                             F3s_L6_A3 from plain GPT-2
+F3s_L6_A3_tlminit_e15      | ERC~25:  83.1 (1.2) [82.3,83.7] n=3 | ERC~15:  75.9 (0.5) [75.5,77.4] n=3 | ERC~10:  69.7 (0.4) [68.9,70.9] n=3 | selected   4667, trained   6667 steps, stop: early_stop
+                             F3s_L6_A3 from the T-LM
+F3c_e15                    | ERC~25:  84.9 (1.9) [85.1,86.5] n=3 | ERC~15:  76.8 (1.9) [77.0,78.8] n=3 | ERC~10:  68.2 (1.8) [66.2,69.4] n=3 | selected   3500, trained   5500 steps, stop: early_stop
+                             F3c from plain GPT-2
+F3c_tlminit_e15            | ERC~25:  85.7 (1.2) [83.2,84.7] n=3 | ERC~15:  77.6 (1.8) [74.3,76.0] n=3 | ERC~10:  70.8 (2.3) [66.6,68.5] n=3 | selected   5500, trained   7500 steps, stop: early_stop
+                             F3c from the T-LM
+F3c_lpft_e15               | ERC~25:  81.1 (0.3) [80.5,82.2] n=3 | ERC~15:  75.1 (0.4) [73.8,75.6] n=3 | ERC~10:  68.0 (0.4) [67.1,69.7] n=3 | selected   3167, trained   5167 steps, stop: early_stop
+                             F3c from the T-LM, projection probe first (lpft)
+
+## h = 480 ms, ASR delay = 0 ms
+tlm                        | ERC~25:  66.3 (0.0) [65.3,67.3] n=1 | ERC~15:  51.6 (0.0) [50.5,52.7] n=1 | ERC~10:  40.5 (0.0) [37.9,40.9] n=1
+                             the cell's T-LM (the warm start's step 0)
+F3s_L6_A3_e15              | ERC~25:  74.9 (0.9) [74.3,75.9] n=3 | ERC~15:  62.9 (0.9) [62.6,64.8] n=3 | ERC~10:  51.8 (0.2) [50.8,53.1] n=3 | selected   5833, trained   7833 steps, stop: early_stop
+                             F3s_L6_A3 from plain GPT-2
+F3s_L6_A3_tlminit_e15      | ERC~25:  74.8 (0.9) [74.2,76.6] n=3 | ERC~15:  63.0 (0.8) [61.8,63.8] n=3 | ERC~10:  52.7 (0.4) [50.7,52.7] n=3 | selected   7333, trained   9333 steps, stop: early_stop
+                             F3s_L6_A3 from the T-LM
+F3c_e15                    | ERC~25:  73.9 (0.7) [71.8,74.4] n=3 | ERC~15:  58.2 (0.5) [56.7,58.6] n=3 | ERC~10:  47.3 (1.1) [44.4,46.8] n=3 | selected  10333, trained  12333 steps, stop: early_stop
+                             F3c from plain GPT-2
+F3c_tlminit_e15            | ERC~25:  72.0 (0.8) [71.7,73.7] n=3 | ERC~15:  58.1 (1.5) [58.3,60.4] n=3 | ERC~10:  46.6 (2.0) [47.4,49.5] n=3 | selected   6333, trained   8333 steps, stop: early_stop
+                             F3c from the T-LM
+F3c_lpft_e15               | ERC~25:  72.1 (0.7) [70.2,72.1] n=3 | ERC~15:  59.9 (0.2) [58.7,60.8] n=3 | ERC~10:  49.5 (0.7) [48.6,50.8] n=3 | selected   8167, trained  10167 steps, stop: early_stop
+                             F3c from the T-LM, projection probe first (lpft)
+
+## h = 640 ms, ASR delay = 0 ms
+tlm                        | ERC~25:  62.7 (0.0) [61.6,63.6] n=1 | ERC~15:  46.0 (0.0) [44.8,46.9] n=1 | ERC~10:  34.7 (0.0) [33.2,35.5] n=1
+                             the cell's T-LM (the warm start's step 0)
+F3s_L6_A3_e15              | ERC~25:  67.9 (0.7) [66.6,70.4] n=3 | ERC~15:  54.0 (0.4) [52.5,55.3] n=3 | ERC~10:  41.9 (0.3) [41.2,43.1] n=3 | selected   6833, trained   8833 steps, stop: early_stop
+                             F3s_L6_A3 from plain GPT-2
+F3s_L6_A3_tlminit_e15      | ERC~25:  68.1 (0.5) [65.4,69.2] n=3 | ERC~15:  53.4 (0.3) [51.8,53.7] n=3 | ERC~10:  41.1 (0.4) [40.7,42.4] n=3 | selected   7167, trained   9167 steps, stop: early_stop
+                             F3s_L6_A3 from the T-LM
+F3c_e15                    | ERC~25:  65.8 (0.7) [64.5,66.4] n=3 | ERC~15:  49.6 (0.6) [48.2,50.0] n=3 | ERC~10:  37.2 (0.5) [36.1,37.9] n=3 | selected  14167, trained  15033 steps, stop: done/early_stop
+                             F3c from plain GPT-2
+F3c_tlminit_e15            | ERC~25:  62.7 (0.0) [61.6,63.6] n=3 | ERC~15:  46.0 (0.0) [44.8,47.0] n=3 | ERC~10:  34.7 (0.0) [33.2,35.4] n=3 | selected      0, trained   2000 steps, stop: early_stop
+                             F3c from the T-LM
+F3c_lpft_e15               | ERC~25:  64.1 (2.0) [65.4,67.8] n=3 | ERC~15:  47.8 (2.6) [50.3,52.2] n=3 | ERC~10:  36.4 (2.4) [38.6,40.3] n=3 | selected   3500, trained   6167 steps, stop: early_stop
+                             F3c from the T-LM, projection probe first (lpft)
+

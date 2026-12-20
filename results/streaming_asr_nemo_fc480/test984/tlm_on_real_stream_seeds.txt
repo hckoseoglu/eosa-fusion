@@ -1,0 +1,62 @@
+# exp8 seeds: the rows of tlm_on_real_stream_figure.txt over the training seeds 0, 1, 2 of the T-LMs (test984: 984 dialogues, 15166 user turns).
+# A seed sets the initialisation of the new parameters, the order of the training examples and the dropout; the recipe, the training
+# data, the recogniser's streams and the test set are the same.  Seed 0 = the models of every other table; seed s = the replicates of
+# src/train/tlm.py --set SEED=<s>.  Cells: HEA at exactly the ERC target, mean over the seeds (sample sd).  A 'minus' line: the difference
+# of the two means [smallest, largest difference over the 9 pairs of one seed of each row]: the seeds of two models are not paired.
+# No row for d720, dmix: not trained with every seed.
+# src/experiments/exp8_streaming_asr.py --stages seeds   (after --stages tlm with the same SEEDS)
+
+ ERC  word stream                                               |                 240 |                 320 |                 480 |                 640
+  25  d480  dataset words, constant delay (reference)           |          69.4 (0.4) |          67.7 (0.4) |          64.2 (0.4) |          60.4 (0.5)
+  25  d480  dataset words, measured arrival                     |          69.8 (0.5) |          68.0 (0.3) |          63.7 (0.2) |          59.6 (0.3)
+  25  d480  recogniser words, measured arrival                  |          69.9 (0.4) |          68.1 (0.2) |          63.9 (0.3) |          59.7 (0.2)
+  25    last line minus first                                   |    +0.4 [-0.2,+1.2] |    +0.4 [-0.2,+1.0] |    -0.4 [-1.0,+0.3] |    -0.7 [-1.3,-0.1]
+  25  recogniser words, T-LM asr_nemo_fc480 (trained on them)   |          70.6 (0.3) |          68.7 (0.2) |          64.6 (0.3) |          60.5 (0.2)
+  25    that minus d480 on the recogniser words                 |    +0.7 [-0.0,+1.3] |    +0.6 [+0.2,+1.0] |    +0.7 [+0.2,+1.3] |    +0.9 [+0.6,+1.2]
+  25    that minus the first line                               |    +1.1 [+0.5,+1.8] |    +0.9 [+0.4,+1.6] |    +0.3 [-0.3,+1.1] |    +0.2 [-0.4,+0.9]
+  25  timing stream, T-LM timing_nemo_fc480 (trained on it)     |          70.4 (0.6) |          68.4 (0.3) |          64.2 (0.4) |          60.1 (0.2)
+  25    that minus d480 on the timing stream                    |    +0.6 [-0.5,+1.6] |    +0.4 [-0.1,+1.0] |    +0.5 [+0.1,+1.2] |    +0.5 [+0.2,+1.0]
+  25    that minus the first line                               |    +0.9 [-0.0,+1.9] |    +0.7 [+0.0,+1.4] |    -0.0 [-0.6,+0.9] |    -0.3 [-0.8,+0.5]
+  25    asr_nemo_fc480 minus timing_nemo_fc480                  |    +0.2 [-0.7,+1.1] |    +0.2 [-0.2,+0.8] |    +0.3 [-0.4,+0.8] |    +0.4 [+0.1,+0.8]
+
+  15  d480  dataset words, constant delay (reference)           |          55.2 (0.4) |          52.7 (0.2) |          48.0 (0.1) |          43.6 (0.4)
+  15  d480  dataset words, measured arrival                     |          55.2 (0.5) |          52.4 (0.4) |          47.7 (0.3) |          43.4 (0.5)
+  15  d480  recogniser words, measured arrival                  |          55.0 (0.4) |          52.4 (0.4) |          47.6 (0.3) |          43.4 (0.3)
+  15    last line minus first                                   |    -0.2 [-0.8,+0.6] |    -0.3 [-0.7,+0.4] |    -0.4 [-0.8,-0.1] |    -0.2 [-0.9,+0.5]
+  15  recogniser words, T-LM asr_nemo_fc480 (trained on them)   |          58.5 (0.3) |          55.5 (0.2) |          49.8 (0.3) |          44.8 (0.3)
+  15    that minus d480 on the recogniser words                 |    +3.5 [+2.8,+3.9] |    +3.0 [+2.4,+3.6] |    +2.2 [+1.6,+2.8] |    +1.4 [+0.9,+2.1]
+  15    that minus the first line                               |    +3.2 [+2.6,+3.9] |    +2.7 [+2.4,+3.3] |    +1.7 [+1.3,+2.2] |    +1.2 [+0.6,+2.0]
+  15  timing stream, T-LM timing_nemo_fc480 (trained on it)     |          57.9 (0.6) |          54.9 (0.3) |          48.9 (0.3) |          44.1 (0.2)
+  15    that minus d480 on the timing stream                    |    +2.8 [+1.7,+3.7] |    +2.5 [+1.8,+3.2] |    +1.2 [+0.8,+1.9] |    +0.7 [+0.1,+1.4]
+  15    that minus the first line                               |    +2.7 [+1.8,+3.7] |    +2.2 [+1.7,+2.7] |    +0.9 [+0.5,+1.3] |    +0.5 [-0.1,+1.2]
+  15    asr_nemo_fc480 minus timing_nemo_fc480                  |    +0.5 [-0.3,+1.3] |    +0.5 [+0.1,+1.1] |    +0.9 [+0.2,+1.4] |    +0.7 [+0.2,+1.2]
+
+  10  d480  dataset words, constant delay (reference)           |          43.6 (0.2) |          41.1 (0.3) |          36.1 (0.3) |          32.4 (0.1)
+  10  d480  dataset words, measured arrival                     |          43.0 (0.4) |          40.3 (0.3) |          36.1 (0.0) |          32.1 (0.2)
+  10  d480  recogniser words, measured arrival                  |          42.9 (0.4) |          40.2 (0.2) |          35.9 (0.1) |          32.1 (0.2)
+  10    last line minus first                                   |    -0.8 [-1.4,-0.2] |    -0.9 [-1.4,-0.3] |    -0.3 [-0.7,+0.2] |    -0.3 [-0.6,+0.1]
+  10  recogniser words, T-LM asr_nemo_fc480 (trained on them)   |          47.7 (0.3) |          44.4 (0.5) |          38.2 (0.1) |          33.8 (0.5)
+  10    that minus d480 on the recogniser words                 |    +4.8 [+4.2,+5.4] |    +4.1 [+3.3,+4.7] |    +2.4 [+2.1,+2.5] |    +1.7 [+1.0,+2.3]
+  10    that minus the first line                               |    +4.1 [+3.5,+4.5] |    +3.3 [+2.4,+3.9] |    +2.1 [+1.6,+2.5] |    +1.4 [+0.8,+2.0]
+  10  timing stream, T-LM timing_nemo_fc480 (trained on it)     |          47.1 (0.3) |          43.8 (0.1) |          37.7 (0.1) |          33.3 (0.3)
+  10    that minus d480 on the timing stream                    |    +4.1 [+3.4,+4.8] |    +3.5 [+3.1,+3.9] |    +1.6 [+1.4,+1.7] |    +1.2 [+0.7,+1.6]
+  10    that minus the first line                               |    +3.5 [+2.9,+3.9] |    +2.7 [+2.4,+3.1] |    +1.6 [+1.1,+2.0] |    +0.9 [+0.5,+1.3]
+  10    asr_nemo_fc480 minus timing_nemo_fc480                  |    +0.6 [+0.0,+1.1] |    +0.5 [-0.1,+1.0] |    +0.5 [+0.3,+0.7] |    +0.5 [-0.2,+1.2]
+
+# Per seed (0 / 1 / 2):
+ ERC  word stream                                               |                 240 |                 320 |                 480 |                 640
+  25  d480  dataset words, constant delay (reference)           |  69.8 / 69.5 / 69.0 |  68.1 / 67.8 / 67.3 |  64.4 / 64.6 / 63.8 |  60.5 / 60.8 / 59.9
+  25  d480  dataset words, measured arrival                     |  70.3 / 69.8 / 69.3 |  68.2 / 68.2 / 67.7 |  63.9 / 63.8 / 63.5 |  59.8 / 59.7 / 59.3
+  25  d480  recogniser words, measured arrival                  |  70.3 / 69.8 / 69.5 |  68.3 / 68.0 / 67.9 |  64.0 / 64.1 / 63.5 |  59.8 / 59.7 / 59.5
+  25  recogniser words, T-LM asr_nemo_fc480 (trained on them)   |  70.7 / 70.8 / 70.2 |  68.9 / 68.6 / 68.5 |  64.8 / 64.6 / 64.3 |  60.4 / 60.7 / 60.4
+  25  timing stream, T-LM timing_nemo_fc480 (trained on it)     |  70.9 / 70.3 / 69.8 |  68.7 / 68.5 / 68.1 |  64.7 / 64.0 / 64.0 |  60.3 / 60.0 / 60.0
+  15  d480  dataset words, constant delay (reference)           |  55.6 / 55.3 / 54.8 |  52.9 / 52.9 / 52.4 |  48.1 / 48.0 / 47.9 |  43.7 / 44.0 / 43.1
+  15  d480  dataset words, measured arrival                     |  55.7 / 54.8 / 55.0 |  52.8 / 52.0 / 52.3 |  47.8 / 47.9 / 47.3 |  43.8 / 43.5 / 42.9
+  15  d480  recogniser words, measured arrival                  |  55.4 / 54.8 / 54.8 |  52.9 / 52.1 / 52.2 |  47.7 / 47.8 / 47.3 |  43.7 / 43.6 / 43.1
+  15  recogniser words, T-LM asr_nemo_fc480 (trained on them)   |  58.5 / 58.7 / 58.2 |  55.7 / 55.3 / 55.4 |  50.1 / 49.4 / 49.8 |  45.1 / 44.6 / 44.8
+  15  timing stream, T-LM timing_nemo_fc480 (trained on it)     |  58.5 / 57.9 / 57.4 |  55.2 / 54.9 / 54.6 |  49.2 / 48.7 / 48.8 |  44.3 / 43.9 / 44.2
+  10  d480  dataset words, constant delay (reference)           |  43.9 / 43.5 / 43.4 |  41.4 / 40.8 / 41.2 |  35.8 / 36.1 / 36.5 |  32.5 / 32.5 / 32.2
+  10  d480  dataset words, measured arrival                     |  43.4 / 42.6 / 43.1 |  40.7 / 40.0 / 40.3 |  36.1 / 36.1 / 36.1 |  32.3 / 31.9 / 32.2
+  10  d480  recogniser words, measured arrival                  |  43.3 / 42.5 / 42.8 |  40.5 / 40.0 / 40.2 |  35.8 / 36.0 / 35.8 |  32.3 / 32.0 / 32.0
+  10  recogniser words, T-LM asr_nemo_fc480 (trained on them)   |  47.8 / 47.9 / 47.4 |  44.6 / 43.8 / 44.7 |  38.3 / 38.2 / 38.1 |  34.2 / 33.3 / 33.9
+  10  timing stream, T-LM timing_nemo_fc480 (trained on it)     |  47.4 / 47.1 / 46.8 |  43.9 / 43.9 / 43.7 |  37.8 / 37.7 / 37.6 |  33.3 / 33.0 / 33.5

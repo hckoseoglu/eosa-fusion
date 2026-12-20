@@ -1,0 +1,182 @@
+{
+  "rung": "F2",
+  "seed": 2,
+  "params": 1518083,
+  "select": "hea",
+  "best_epoch": 5,
+  "best_dev": 60.0667,
+  "alt_select": "auc",
+  "alt_epoch": 6,
+  "alt_dev": 0.939,
+  "best_dev_auc": 0.939,
+  "epochs_run": 7,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1443,
+      "dev_auc": 0.9357,
+      "dev_hea": 59.47,
+      "dev_hea_at": {
+        "25": 71.2,
+        "15": 59.0,
+        "10": 48.2
+      },
+      "minutes": 2.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1401,
+      "dev_auc": 0.9365,
+      "dev_hea": 59.1,
+      "dev_hea_at": {
+        "25": 70.6,
+        "15": 59.2,
+        "10": 47.5
+      },
+      "minutes": 5.1
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1383,
+      "dev_auc": 0.9358,
+      "dev_hea": 59.73,
+      "dev_hea_at": {
+        "25": 71.1,
+        "15": 58.6,
+        "10": 49.5
+      },
+      "minutes": 7.7
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1374,
+      "dev_auc": 0.9359,
+      "dev_hea": 59.97,
+      "dev_hea_at": {
+        "25": 71.9,
+        "15": 59.3,
+        "10": 48.7
+      },
+      "minutes": 10.2
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1366,
+      "dev_auc": 0.9374,
+      "dev_hea": 60.07,
+      "dev_hea_at": {
+        "25": 72.2,
+        "15": 58.6,
+        "10": 49.4
+      },
+      "minutes": 12.7
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1354,
+      "dev_auc": 0.939,
+      "dev_hea": 59.97,
+      "dev_hea_at": {
+        "25": 71.1,
+        "15": 59.4,
+        "10": 49.4
+      },
+      "minutes": 15.3
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1348,
+      "dev_auc": 0.9385,
+      "dev_hea": 59.13,
+      "dev_hea_at": {
+        "25": 70.3,
+        "15": 58.7,
+        "10": 48.4
+      },
+      "minutes": 17.8
+    }
+  ],
+  "config": {
+    "h_frames": 6,
+    "min_turn_frames": 25,
+    "epochs": 10,
+    "patience": 2,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_frames": 1024,
+    "dialogues_per_step": 8,
+    "K": 12,
+    "width": 256,
+    "layers": 2,
+    "dropout": 0.1,
+    "targets": [
+      25,
+      15,
+      10
+    ]
+  },
+  "scored": "F2_K12",
+  "epoch": 5,
+  "test": {
+    "dialogues": 984,
+    "turns": 15166,
+    "25": {
+      "thr": 0.01,
+      "MRA_ms": 480.0,
+      "PAR": 67.3,
+      "ERC": 26.4,
+      "HEA": 72.3
+    },
+    "20": {
+      "thr": 0.03,
+      "MRA_ms": 480.0,
+      "PAR": 62.2,
+      "ERC": 20.4,
+      "HEA": 67.0
+    },
+    "15": {
+      "thr": 0.0833,
+      "MRA_ms": 400.0,
+      "PAR": 54.3,
+      "ERC": 14.5,
+      "HEA": 58.5
+    },
+    "10": {
+      "thr": 0.1667,
+      "MRA_ms": 320.0,
+      "PAR": 46.2,
+      "ERC": 10.2,
+      "HEA": 49.1
+    },
+    "ci": {
+      "25": {
+        "hea": 72.3,
+        "erc": 26.4,
+        "lo": 70.5,
+        "hi": 73.2,
+        "sd": 0.63
+      },
+      "20": {
+        "hea": 67.0,
+        "erc": 20.4,
+        "lo": 65.9,
+        "hi": 68.0,
+        "sd": 0.54
+      },
+      "15": {
+        "hea": 58.5,
+        "erc": 14.5,
+        "lo": 57.8,
+        "hi": 60.8,
+        "sd": 0.83
+      },
+      "10": {
+        "hea": 49.1,
+        "erc": 10.2,
+        "lo": 47.6,
+        "hi": 49.8,
+        "sd": 0.56
+      }
+    }
+  }
+}

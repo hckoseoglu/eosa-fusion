@@ -1,0 +1,68 @@
+# Training config of the EPA audio model (exp6) = the authors' configs/forecasting/mimi/fcall_transformer_mimi_12.5hz_loss1-01_m3.yaml
+# (the paper's multi-horizon model) with: our horizons (exp6 overwrites forecast_intervals_ms per run), the SpokenWOZ-only data
+# config, cached Mimi codes (data.audio_params.codes_dir) instead of the on-the-fly encoder, a save folder inside output/,
+# wandb off.  Everything else (architecture, windows, loss weights, 50 epochs, batch 8, lr 3e-4, early stopping on val
+# accuracy) is the paper's recipe.  exp6 writes the per-run copy (output/audio_train/configs/train_<run>.yaml) from this file.
+data:
+  max_length: 500
+  label_params:
+    forecast_intervals_ms: [240, 320, 480, 640, 960, 1280, 1600, 1920, 2240, 2560]
+    context_in_sec: 40.0
+    extra_offset: 10.0
+    use_fixed_context_training: True
+    use_random_start: True
+  audio_params:
+    audio_feature: mimi
+    target_sr: 24000
+    hop_length: 1920
+    model_repo: kyutai/mimi
+    num_quantisers: 8
+    feat_size: 512
+    freq: 12.5
+    upsample: false
+    codes_dir: output/audio_codes/train_dev
+  text_delim: "_##_"
+forecast: true
+endpoint: false
+data_config: configs/epa/data_audio_train.yaml
+model:
+  name: fc_base_transformer
+  remove_forecast_on_short_frames:
+    apply: true
+    min_segment_ms: 2000
+  loss_weight_factors:
+    non_forecast_frames: 0.1
+    forecast_frames: 0.5
+model_params:
+  two_stream: True
+  num_layers: 6
+  hidden_size: 512
+  dropout: 0.1
+  num_heads: 4
+  dim_feedforward: 1024
+  context: 240
+  positional_embedding: "rope"
+  max_period: 1000.0
+run_params:
+  device: cuda
+  epochs: 50
+  batch_size: 8
+  lr: 0.0003
+  load_checkpoint: False
+  loss_fn: frame_level_binary_cross_entropy
+  save_folder: output/audio_train
+  overwrite_prev_run: True
+  early_stopping: True
+  early_stopping_patience: 6
+  save_best_from_val_loss: False
+  save_best_from_val_acc: True
+  epoch_save_interval: 1
+  epoch_save_all: False
+  log_img_to_wandb: False
+  asr_scores_save_filename: asr_offline_scores.pt
+  ep_cutoff_save_filename: ep_cutoff.pt
+  latency_save_filename: median_latency.pt
+  compile_model: False
+wandb:
+  wandb_project: epa
+  use_wandb: False

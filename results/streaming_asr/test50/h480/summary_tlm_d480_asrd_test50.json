@@ -1,0 +1,13 @@
+{
+  "ckpt": "output/tlm/h480/d480/best",
+  "delay_ms": 480,
+  "dialogues": 50,
+  "turns_scored": 938,
+  "decisions": 56993,
+  "pos_frac": 0.11271559447050095,
+  "frame_auc": 0.6679210971424148,
+  "skipped": [],
+  "words_delivered_frac": 0.6339861145155314,
+  "stream": "output/asr/kyutai_stt1b/test50/stream_asr.json",
+  "stream_clock": "delay"
+}

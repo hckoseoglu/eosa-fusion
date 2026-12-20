@@ -1,0 +1,10 @@
+{
+  "ckpt": "output/tlm/h1920/d1440/best",
+  "delay_ms": 1440,
+  "dialogues": 1000,
+  "turns_scored": 15335,
+  "decisions": 736319,
+  "pos_frac": 0.4916917681694031,
+  "frame_auc": 0.6845148966939856,
+  "skipped": []
+}

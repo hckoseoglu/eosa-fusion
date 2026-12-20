@@ -1,0 +1,11 @@
+# demo sanity check: HEA (%) at ERC 15 at h = 480 ms, recomputed with src/common/metrics.sweep from the
+# probability files the page uses, against the report's number.  'closest' = the sweep row whose ERC is closest to the
+# target (Table 1); 'exact' = linear between the two rows around it (Figure 4).  The page's threshold = the closest row.
+# python src/demo/build_site.py --stages check
+
+model          | dialogues |  turns |  closest row: thr   ERC   HEA | exact | report (read   ) | diff | probabilities / report source
+audio          |       984 |  15166 |        0.2167  15.3  49.4 |  48.8 |   49.4 (closest) | +0.0 | output/audio_train/dump_fcall_bb3200_test1000_h480_slim  <-  main.tex Table 1 / figures/fusion.txt (audio, 480 ms)
+text           |       984 |  15166 |        0.1667  15.1  51.6 |  51.4 |   51.6 (closest) | +0.0 | output/tlm_r2/h480/d0/test1000/frame_probs.pt  <-  main.tex Table 1 / figures/fusion.txt (text, no ASR delay, 480 ms)
+fusion         |       984 |  15166 |        0.0833  15.1  63.3 |  63.1 |   63.3 (closest) | +0.0 | output/fusion_depth_r2/h480_d0/f3c_L6_e15_s0/test/frame_probs.pt  <-  results/fusion_depth_r2/cells/h480_d0/run_f3c_L6_e15_s0.json (seed 0; Table 1 = mean of 3 seeds, 63.6)
+text_d0        |      1000 |  15335 |        0.1667  14.8  52.2 |  52.6 |   52.6 (exact  ) | +0.0 | output/tlm/h480/d0/test1000/frame_probs.pt  <-  figures/single_models.txt (text, ASR delay 0 ms, 480 ms; 1000 dialogues)
+text_d480      |      1000 |  15335 |        0.1833  14.7  47.3 |  48.0 |   48.0 (exact  ) | +0.0 | output/tlm/h480/d480/test1000/frame_probs.pt  <-  figures/single_models.txt (text, ASR delay 480 ms, 480 ms; 1000 dialogues)

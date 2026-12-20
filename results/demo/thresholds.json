@@ -1,0 +1,81 @@
+{
+  "horizon_ms": 480,
+  "erc_target": 15,
+  "models": {
+    "audio": {
+      "thr": 0.21666665375232697,
+      "row": {
+        "thr": 0.2167,
+        "MRA_ms": 320.0,
+        "PAR": 52.8,
+        "ERC": 15.3,
+        "HEA": 49.4
+      },
+      "hea_exact": 48.8,
+      "dialogues": 984,
+      "turns": 15166,
+      "label": "audio model",
+      "report": 49.4
+    },
+    "text": {
+      "thr": 0.1666666567325592,
+      "row": {
+        "thr": 0.1667,
+        "MRA_ms": 400.0,
+        "PAR": 51.9,
+        "ERC": 15.1,
+        "HEA": 51.6
+      },
+      "hea_exact": 51.4,
+      "dialogues": 984,
+      "turns": 15166,
+      "label": "text model",
+      "report": 51.6
+    },
+    "fusion": {
+      "thr": 0.0833333283662796,
+      "row": {
+        "thr": 0.0833,
+        "MRA_ms": 480.0,
+        "PAR": 57.6,
+        "ERC": 15.1,
+        "HEA": 63.3
+      },
+      "hea_exact": 63.1,
+      "dialogues": 984,
+      "turns": 15166,
+      "label": "early fusion",
+      "report": 63.3
+    },
+    "text_d0": {
+      "thr": 0.1666666567325592,
+      "row": {
+        "thr": 0.1667,
+        "MRA_ms": 400.0,
+        "PAR": 51.7,
+        "ERC": 14.8,
+        "HEA": 52.2
+      },
+      "hea_exact": 52.6,
+      "dialogues": 1000,
+      "turns": 15335,
+      "label": "text model, no delay",
+      "report": 52.6
+    },
+    "text_d480": {
+      "thr": 0.18333332240581512,
+      "row": {
+        "thr": 0.1833,
+        "MRA_ms": 320.0,
+        "PAR": 48.8,
+        "ERC": 14.7,
+        "HEA": 47.3
+      },
+      "hea_exact": 48.0,
+      "dialogues": 1000,
+      "turns": 15335,
+      "label": "text model, words 480 ms late",
+      "report": 48.0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ckpt": "output/tlm/h320/d720/best",
+  "delay_ms": 720,
+  "dialogues": 50,
+  "turns_scored": 938,
+  "decisions": 56963,
+  "pos_frac": 0.07580359280109406,
+  "frame_auc": 0.6679878740694165,
+  "skipped": [],
+  "words_delivered_frac": 0.5880775887832262
+}

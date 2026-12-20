@@ -1,0 +1,182 @@
+{
+  "rung": "F2",
+  "seed": 1,
+  "params": 1521411,
+  "select": "hea",
+  "best_epoch": 5,
+  "best_dev": 56.9667,
+  "alt_select": "auc",
+  "alt_epoch": 5,
+  "alt_dev": 0.9229,
+  "best_dev_auc": 0.9229,
+  "epochs_run": 7,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1936,
+      "dev_auc": 0.9203,
+      "dev_hea": 54.5,
+      "dev_hea_at": {
+        "25": 67.5,
+        "15": 54.0,
+        "10": 42.0
+      },
+      "minutes": 0.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1807,
+      "dev_auc": 0.919,
+      "dev_hea": 55.2,
+      "dev_hea_at": {
+        "25": 67.0,
+        "15": 54.9,
+        "10": 43.7
+      },
+      "minutes": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1786,
+      "dev_auc": 0.92,
+      "dev_hea": 56.07,
+      "dev_hea_at": {
+        "25": 68.9,
+        "15": 54.9,
+        "10": 44.4
+      },
+      "minutes": 1.5
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1786,
+      "dev_auc": 0.9214,
+      "dev_hea": 55.9,
+      "dev_hea_at": {
+        "25": 68.8,
+        "15": 56.2,
+        "10": 42.7
+      },
+      "minutes": 2.0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1747,
+      "dev_auc": 0.9229,
+      "dev_hea": 56.97,
+      "dev_hea_at": {
+        "25": 68.9,
+        "15": 56.8,
+        "10": 45.2
+      },
+      "minutes": 2.4
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.172,
+      "dev_auc": 0.9226,
+      "dev_hea": 55.6,
+      "dev_hea_at": {
+        "25": 68.7,
+        "15": 55.0,
+        "10": 43.1
+      },
+      "minutes": 2.9
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1698,
+      "dev_auc": 0.9208,
+      "dev_hea": 55.43,
+      "dev_hea_at": {
+        "25": 66.6,
+        "15": 54.8,
+        "10": 44.9
+      },
+      "minutes": 3.4
+    }
+  ],
+  "config": {
+    "h_frames": 6,
+    "min_turn_frames": 25,
+    "epochs": 10,
+    "patience": 2,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_frames": 1024,
+    "dialogues_per_step": 8,
+    "K": 25,
+    "width": 256,
+    "layers": 2,
+    "dropout": 0.1,
+    "targets": [
+      25,
+      15,
+      10
+    ]
+  },
+  "scored": "F2_devfit",
+  "epoch": 5,
+  "test": {
+    "dialogues": 984,
+    "turns": 15166,
+    "25": {
+      "thr": 0.02,
+      "MRA_ms": 480.0,
+      "PAR": 64.0,
+      "ERC": 25.6,
+      "HEA": 68.7
+    },
+    "20": {
+      "thr": 0.04,
+      "MRA_ms": 480.0,
+      "PAR": 60.0,
+      "ERC": 20.2,
+      "HEA": 63.1
+    },
+    "15": {
+      "thr": 0.0667,
+      "MRA_ms": 400.0,
+      "PAR": 55.3,
+      "ERC": 15.8,
+      "HEA": 56.5
+    },
+    "10": {
+      "thr": 0.1333,
+      "MRA_ms": 320.0,
+      "PAR": 44.9,
+      "ERC": 9.8,
+      "HEA": 42.8
+    },
+    "ci": {
+      "25": {
+        "hea": 68.7,
+        "erc": 25.6,
+        "lo": 67.7,
+        "hi": 69.8,
+        "sd": 0.57
+      },
+      "20": {
+        "hea": 63.1,
+        "erc": 20.2,
+        "lo": 62.0,
+        "hi": 64.2,
+        "sd": 0.55
+      },
+      "15": {
+        "hea": 56.5,
+        "erc": 15.8,
+        "lo": 52.6,
+        "hi": 57.3,
+        "sd": 1.24
+      },
+      "10": {
+        "hea": 42.8,
+        "erc": 9.8,
+        "lo": 41.7,
+        "hi": 43.9,
+        "sd": 0.52
+      }
+    }
+  }
+}

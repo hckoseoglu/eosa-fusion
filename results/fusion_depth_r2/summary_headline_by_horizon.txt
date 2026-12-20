@@ -1,0 +1,33 @@
+# HEA at matched ERC by horizon for the report's systems (HEADLINE_SYSTEMS); early fusion = the long-recipe run at the horizon's
+# depth winner (headline_key / ADAPTER_BLOCK), mean over seeds.  8 cells, 984 test dialogues; n/a = budget not reachable or no run.
+system    | delay |  ERC | h240  | h320  | h480  | h640  | keys
+audio     |     0 |   10 |  69.7 |  60.2 |  36.5 |  26.7 | audio, audio, audio, audio
+audio     |     0 |   15 |  75.9 |  67.0 |  49.4 |  39.8 | audio, audio, audio, audio
+audio     |     0 |   25 |  84.0 |  76.1 |  64.7 |  56.8 | audio, audio, audio, audio
+tlm       |     0 |   10 |  50.6 |  46.3 |  40.5 |  34.7 | tlm, tlm, tlm, tlm
+tlm       |     0 |   15 |  61.3 |  58.0 |  51.6 |  46.0 | tlm, tlm, tlm, tlm
+tlm       |     0 |   25 |  73.2 |  71.7 |  66.3 |  62.7 | tlm, tlm, tlm, tlm
+F1        |     0 |   10 |  73.8 |  64.8 |  46.9 |  35.4 | F1, F1, F1, F1
+F1        |     0 |   15 |  78.0 |  71.3 |  58.4 |  48.2 | F1, F1, F1, F1
+F1        |     0 |   25 |  83.4 |  77.9 |  70.0 |  64.4 | F1, F1, F1, F1
+F3s_best  |     0 |   10 |  82.9 |  68.9 |  51.8 |  41.9 | F3s_L0_A3_e15, F3s_L0_A3_e15, F3s_L6_A3_e15, F3s_L6_A3_e15
+F3s_best  |     0 |   15 |  90.1 |  77.9 |  62.9 |  54.0 | F3s_L0_A3_e15, F3s_L0_A3_e15, F3s_L6_A3_e15, F3s_L6_A3_e15
+F3s_best  |     0 |   25 |  95.4 |  87.5 |  74.9 |  67.9 | F3s_L0_A3_e15, F3s_L0_A3_e15, F3s_L6_A3_e15, F3s_L6_A3_e15
+F3c_best  |     0 |   10 |  81.9 |  68.2 |  53.3 |  43.2 | F3c_e15, F3c_e15, F3c_L6_e15, F3c_L6_e15
+F3c_best  |     0 |   15 |  87.1 |  76.8 |  63.6 |  54.8 | F3c_e15, F3c_e15, F3c_L6_e15, F3c_L6_e15
+F3c_best  |     0 |   25 |  92.3 |  84.9 |  75.4 |  67.3 | F3c_e15, F3c_e15, F3c_L6_e15, F3c_L6_e15
+audio     |   720 |   10 |  69.7 |  60.2 |  36.5 |  26.7 | audio, audio, audio, audio
+audio     |   720 |   15 |  75.9 |  67.0 |  49.4 |  39.8 | audio, audio, audio, audio
+audio     |   720 |   25 |  84.0 |  76.1 |  64.7 |  56.8 | audio, audio, audio, audio
+tlm       |   720 |   10 |  39.3 |  39.4 |  34.9 |  31.2 | tlm, tlm, tlm, tlm
+tlm       |   720 |   15 |  52.9 |  49.7 |  44.8 |  41.6 | tlm, tlm, tlm, tlm
+tlm       |   720 |   25 |  65.9 |  65.5 |  62.0 |  58.6 | tlm, tlm, tlm, tlm
+F1        |   720 |   10 |  71.6 |  62.5 |  41.2 |  32.2 | F1, F1, F1, F1
+F1        |   720 |   15 |  75.3 |  68.8 |  52.8 |  45.2 | F1, F1, F1, F1
+F1        |   720 |   25 |  83.0 |  76.1 |  68.5 |  62.8 | F1, F1, F1, F1
+F3s_best  |   720 |   10 |  81.9 |  68.6 |  47.3 |  38.2 | F3s_L0_A3_e15, F3s_L0_A3_e15, F3s_L6_A3_e15, F3s_L6_A3_e15
+F3s_best  |   720 |   15 |  89.3 |  77.3 |  58.6 |  49.8 | F3s_L0_A3_e15, F3s_L0_A3_e15, F3s_L6_A3_e15, F3s_L6_A3_e15
+F3s_best  |   720 |   25 |  95.2 |  87.8 |  71.5 |  65.2 | F3s_L0_A3_e15, F3s_L0_A3_e15, F3s_L6_A3_e15, F3s_L6_A3_e15
+F3c_best  |   720 |   10 |  81.7 |  68.9 |  48.4 |  38.8 | F3c_e15, F3c_e15, F3c_L6_e15, F3c_L6_e15
+F3c_best  |   720 |   15 |  86.6 |  77.2 |  59.3 |  50.6 | F3c_e15, F3c_e15, F3c_L6_e15, F3c_L6_e15
+F3c_best  |   720 |   25 |  91.9 |  85.3 |  71.2 |  65.7 | F3c_e15, F3c_e15, F3c_L6_e15, F3c_L6_e15

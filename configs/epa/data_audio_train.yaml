@@ -1,0 +1,37 @@
+# SpokenWOZ data config for TRAINING the EPA audio model (exp6): the train / dev splits of results/fusion/{train,dev}_ids.txt.
+# The loader reads cached Mimi codes (data.audio_params.codes_dir of the train config), so no audio is opened here; the
+# processed_{train,val}.json under `dump` are written by exp6's "splits" stage from data/dump_traindev_meta/processed_test.json
+# (the train/dev dialogues processed by exp5 audio_traindev) and the preprocessed / vad files are empty stubs that make the
+# pipeline skip its own preprocessing.  Paths relative to the repository root.  exp6 writes a derived copy of this file
+# with its own paths (output/audio_train/configs/, or the smoke directory).
+data:
+  modes:
+  - train
+  - val
+  datasets:
+    spokenwoz:
+      raw_path: data/SpokenWOZ_full/
+      sr: 8000
+      channels:
+        separate: true
+        preserve: all
+        save_path: '{dump_path}/spokenwoz_separate_channels/{fname}'
+  save_paths:
+    dump: data/dump_audio_train/
+    preprocessed_data_path: '{dataset}/preprocessed_{mode}.json'
+    vad_data_path: '{dataset}/vad_processed_{mode}.json'
+    processed_data_path: '{dataset}/processed_{mode}.json'
+    filtered_data_path: '{dataset}/filtered_{mode}_context_{context_in_sec}_offset_{extra_offset}.json'
+    resampled_audios_path: '{dataset}/resampled_audios_{mode}_target_sr_{target_sr}'
+  override_preprocessed_data: []
+  override_vad_data: []
+  override_processed_data: []
+  override_filtered_data: []
+  num_vad_workers: 4
+  num_resample_workers: 4
+  special_tokens:
+    system_end: <system_end>
+    user_end: <user_end>
+    system: system
+    user: user
+  text_delim: _##_
